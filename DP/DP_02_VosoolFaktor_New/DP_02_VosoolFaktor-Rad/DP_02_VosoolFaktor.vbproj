@@ -215,6 +215,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmDaryaftiList.resx">
+      <DependentUpon>frmDaryaftiList.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmDP_DaryaftSayer.resx">
       <DependentUpon>frmDP_DaryaftSayer.vb</DependentUpon>
       <SubType>Designer</SubType>

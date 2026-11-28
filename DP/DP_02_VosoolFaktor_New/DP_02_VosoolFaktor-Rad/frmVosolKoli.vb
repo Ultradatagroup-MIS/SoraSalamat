@@ -775,6 +775,22 @@ Public Class frmVosolKoli
 
     Private Sub btnLoad_Click(sender As Object, e As EventArgs) Handles btnLoad.Click
         Dim f As New frmDaryaftiList()
-        f.ShowDialog()
+        If f.ShowDialog() = Windows.Forms.DialogResult.OK AndAlso f.SelectedCodeAmalyat <> 0 Then
+            ContinueDaryafti(f.SelectedCodeAmalyat, f.SelectedccMoshtary)
+        End If
     End Sub
+
+    Private Sub ContinueDaryafti(ByVal codeAmalyat As Long, ByVal ccMoshtary As Long)
+        _codeAmalyat = codeAmalyat
+        txtCodeMoshtaryF.Tag = ccMoshtary
+
+        GroupBox1.Enabled = False      ' TODO: اسم GroupBox سمت راست
+        btnNewRecord.Enabled = False
+        btnTasvieh.Enabled = True
+
+        LoadMandeh()            ' Label8
+        LoadPardakhti()         ' گرید پایین
+        LoadFaktorMandehDar()   ' گرید فاکتورهای مانده‌دار
+    End Sub
+
 End Class
