@@ -550,11 +550,11 @@ Partial Class frmVosolKoli
         Me.lblNameMoshtary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.lblNameMoshtary.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblNameMoshtary.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.lblNameMoshtary.Location = New System.Drawing.Point(648, 25)
+        Me.lblNameMoshtary.Location = New System.Drawing.Point(761, 25)
         Me.lblNameMoshtary.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblNameMoshtary.Name = "lblNameMoshtary"
         Me.lblNameMoshtary.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.lblNameMoshtary.Size = New System.Drawing.Size(461, 25)
+        Me.lblNameMoshtary.Size = New System.Drawing.Size(348, 25)
         Me.lblNameMoshtary.TabIndex = 0
         Me.lblNameMoshtary.Text = "  "
         Me.lblNameMoshtary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -691,7 +691,7 @@ Partial Class frmVosolKoli
         Me.Label8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.Label8.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Label8.Location = New System.Drawing.Point(199, 24)
+        Me.Label8.Location = New System.Drawing.Point(364, 26)
         Me.Label8.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label8.Name = "Label8"
         Me.Label8.RightToLeft = System.Windows.Forms.RightToLeft.Yes
@@ -703,7 +703,7 @@ Partial Class frmVosolKoli
         'Label13
         '
         Me.Label13.AutoSize = True
-        Me.Label13.Location = New System.Drawing.Point(488, 25)
+        Me.Label13.Location = New System.Drawing.Point(653, 27)
         Me.Label13.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(42, 17)
