@@ -31,11 +31,11 @@ Partial Class frmDaryaftiList
         Dim GridEXList_Layout_5 As Janus.Windows.GridEX.GridEXLayout = New Janus.Windows.GridEX.GridEXLayout()
         Me.GridEXList = New Janus.Windows.GridEX.GridEX()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.btnSearch = New System.Windows.Forms.Button()
         Me.mskTaTarikh = New System.Windows.Forms.MaskedTextBox()
         Me.mskAzTarikh = New System.Windows.Forms.MaskedTextBox()
-        Me.Label16 = New System.Windows.Forms.Label()
         Me.Label17 = New System.Windows.Forms.Label()
-        Me.btnSearch = New System.Windows.Forms.Button()
+        Me.Label16 = New System.Windows.Forms.Label()
         CType(Me.GridEXList, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
@@ -92,6 +92,14 @@ Partial Class frmDaryaftiList
         Me.GroupBox1.TabIndex = 111
         Me.GroupBox1.TabStop = False
         '
+        'btnSearch
+        '
+        Me.btnSearch.Image = CType(resources.GetObject("btnSearch.Image"), System.Drawing.Image)
+        Me.btnSearch.Location = New System.Drawing.Point(43, 14)
+        Me.btnSearch.Name = "btnSearch"
+        Me.btnSearch.Size = New System.Drawing.Size(176, 35)
+        Me.btnSearch.TabIndex = 116
+        '
         'mskTaTarikh
         '
         Me.mskTaTarikh.AllowPromptAsInput = False
@@ -118,16 +126,6 @@ Partial Class frmDaryaftiList
         Me.mskAzTarikh.TabIndex = 113
         Me.mskAzTarikh.TextMaskFormat = System.Windows.Forms.MaskFormat.ExcludePromptAndLiterals
         '
-        'Label16
-        '
-        Me.Label16.AutoSize = True
-        Me.Label16.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label16.Location = New System.Drawing.Point(503, 25)
-        Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(54, 16)
-        Me.Label16.TabIndex = 114
-        Me.Label16.Text = "تا تاريخ :"
-        '
         'Label17
         '
         Me.Label17.AutoSize = True
@@ -138,13 +136,15 @@ Partial Class frmDaryaftiList
         Me.Label17.TabIndex = 112
         Me.Label17.Text = "از تاريخ :"
         '
-        'btnSearch
+        'Label16
         '
-        Me.btnSearch.Image = CType(resources.GetObject("btnSearch.Image"), System.Drawing.Image)
-        Me.btnSearch.Location = New System.Drawing.Point(43, 14)
-        Me.btnSearch.Name = "btnSearch"
-        Me.btnSearch.Size = New System.Drawing.Size(176, 35)
-        Me.btnSearch.TabIndex = 116
+        Me.Label16.AutoSize = True
+        Me.Label16.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label16.Location = New System.Drawing.Point(503, 25)
+        Me.Label16.Name = "Label16"
+        Me.Label16.Size = New System.Drawing.Size(54, 16)
+        Me.Label16.TabIndex = 114
+        Me.Label16.Text = "تا تاريخ :"
         '
         'frmDaryaftiList
         '
@@ -155,6 +155,7 @@ Partial Class frmDaryaftiList
         Me.Controls.Add(Me.GridEXList)
         Me.Name = "frmDaryaftiList"
         Me.RightToLeft = System.Windows.Forms.RightToLeft.Yes
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
         Me.Text = "لیست دریافتی ها"
         CType(Me.GridEXList, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox1.ResumeLayout(False)

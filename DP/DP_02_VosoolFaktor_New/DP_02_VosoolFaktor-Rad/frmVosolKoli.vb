@@ -103,9 +103,9 @@ Public Class frmVosolKoli
                 cmd.Parameters.AddWithValue("@CodeMahal", CodeMahalFaal)
                 cmd.Parameters.AddWithValue("@CodeDoreh", CodeDoreh)                 ' TODO: اسم متغیر عمومی
                 cmd.Parameters.AddWithValue("@NoeAmalyat", 1)
-                cmd.Parameters.AddWithValue("@ccMoshtary", txtCodeMoshtaryF.Tag)
+                cmd.Parameters.AddWithValue("@ccMoshtary", CInt(txtCodeMoshtaryF.Tag))
                 cmd.Parameters.AddWithValue("@sNoeSanad", noeCode)
-
+                cmd.Parameters.AddWithValue("@Mablagh", CLng(txtMablagh.Text.Replace(",", "")))
                 If noeCode = 65 Then
                     cmd.Parameters.AddWithValue("@ccShomarehHesab", CInt(cmbShomarehHesab_B.SelectedValue))
                 Else
@@ -397,8 +397,8 @@ Public Class frmVosolKoli
                     End Using
                 End Using
                 cmbShomarehHesab_S.DataSource = dsForm.Tables("tblSandogh").DefaultView
-                cmbShomarehHesab_S.DisplayMember = "Sharh"
-                cmbShomarehHesab_S.ValueMember = "Code"
+                cmbShomarehHesab_S.DisplayMember = "ShomarehHesabKamel"
+                cmbShomarehHesab_S.ValueMember = "ccShomarehHesab"
                 cmbShomarehHesab_S.SelectedIndex = -1
 
                 ' --- بانک سند (با ردیف خالی در ابتدا) ---
@@ -550,7 +550,9 @@ Public Class frmVosolKoli
 
     Private Sub SetGrid()
         Dim col As GridEXColumn
-
+        If GridEXFaktor.RootTable Is Nothing Then
+            GridEXFaktor.RootTable = New GridEXTable()
+        End If
         With GridEXFaktor
             .RootTable.Columns.Clear()
             .AllowEdit = InheritableBoolean.True
@@ -688,7 +690,9 @@ Public Class frmVosolKoli
     End Function
     Private Sub SetGridPardakhti()
         Dim col As GridEXColumn
-
+        If GridEXPardakhti.RootTable Is Nothing Then
+            GridEXPardakhti.RootTable = New GridEXTable()
+        End If
         With GridEXPardakhti
             .RootTable.Columns.Clear()
             .AllowEdit = InheritableBoolean.False
@@ -775,13 +779,14 @@ Public Class frmVosolKoli
 
     Private Sub btnLoad_Click(sender As Object, e As EventArgs) Handles btnLoad.Click
         Dim f As New frmDaryaftiList()
-        If f.ShowDialog() = Windows.Forms.DialogResult.OK AndAlso f.SelectedCodeAmalyat <> 0 Then
+        If f.ShowDialog(Me) = Windows.Forms.DialogResult.OK AndAlso f.SelectedCodeAmalyat <> 0 Then
             ContinueDaryafti(f.SelectedCodeAmalyat, f.SelectedccMoshtary)
         End If
     End Sub
 
     Private Sub ContinueDaryafti(ByVal codeAmalyat As Long, ByVal ccMoshtary As Long)
         _codeAmalyat = codeAmalyat
+        LoadDaryaftiInfo()
         txtCodeMoshtaryF.Tag = ccMoshtary
 
         GroupBox1.Enabled = False      ' TODO: اسم GroupBox سمت راست
@@ -792,5 +797,83 @@ Public Class frmVosolKoli
         LoadPardakhti()         ' گرید پایین
         LoadFaktorMandehDar()   ' گرید فاکتورهای مانده‌دار
     End Sub
+    Private Sub LoadDaryaftiInfo()
+        Dim dt As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_Get]",
+                                 New SqlParameter("@CodeAmalyat", _codeAmalyat))
+        If dt.Rows.Count = 0 Then Return
+        Dim r As DataRow = dt.Rows(0)
 
+        _loading = True
+
+        ' مشتری
+        txtCodeMoshtaryF.Text = r("ccMoshtary").ToString()
+        lblNameMoshtary.Text = r("NameMoshtary").ToString()
+
+        ' نوع دریافتی
+        cmbsNoeSanad.SelectedValue = CInt(r("sNoeSanad"))
+
+        ' صندوق یا بانک
+        If CInt(r("sNoeSanad")) = 65 Then
+            cmbShomarehHesab_B.SelectedValue = CInt(r("ccShomarehHesab"))
+        Else
+            cmbShomarehHesab_S.SelectedValue = CInt(r("ccShomarehHesab"))
+        End If
+
+        ' آورنده وجه
+        If CInt(r("CodeFard")) = 0 Then
+            cmbFard.SelectedIndex = -1
+        Else
+            cmbFard.SelectedValue = CInt(r("CodeFard"))
+        End If
+
+        mskTarikhDP.Text = r("TarikhDP").ToString()
+        mskTarikhSanad.Text = r("TarikhSanad").ToString()
+        txtMablagh.Text = CDbl(r("Mablagh")).ToString("#,##0")
+        txtTozihat.Text = r("Sharh").ToString()
+
+        ' فیلدهای چک
+        txtShomarehSanad.Text = r("ShomarehSanad").ToString()
+        txtShomarehHesabSanad.Text = r("ShomarehHesabSanad").ToString()
+        txtShobehSanad.Text = r("ShobehSanad").ToString()
+        txtCodeShobehSanad.Text = r("CodeShobehSanad").ToString()
+        If CInt(r("sBankSanad")) = 0 Then
+            cmbBankSanad.SelectedIndex = 0
+        Else
+            cmbBankSanad.SelectedValue = CInt(r("sBankSanad"))
+        End If
+        If Not IsDBNull(r("SeriAdadi")) Then mskSeriAdadi.Text = r("SeriAdadi").ToString()
+        If Not IsDBNull(r("ShomarehSayadi")) Then txtSayadi.Text = r("ShomarehSayadi").ToString()
+        If Not IsDBNull(r("IsElectronic")) Then chkElectronic.Checked = CBool(r("IsElectronic"))
+        _loading = False
+        SetVisibilityByNoeSanad()
+    End Sub
+
+    Private Sub txtSearchFard_TextChanged(sender As Object, e As EventArgs) Handles txtSearchFard.TextChanged
+
+        If dsForm.Tables.Contains("tblFard") Then
+
+            If cmbFard.DataSource Is dsForm.Tables("tblFard").DefaultView Then
+
+                Dim txt As String = txtSearchFard.Text.Trim() _
+                    .Replace(ChrW(&H64A), ChrW(&H6CC)) _
+                    .Replace(ChrW(&H649), ChrW(&H6CC)) _
+                    .Replace(ChrW(&H643), ChrW(&H6A9)) _
+                    .Replace("'", "''")
+
+                dsForm.Tables("tblFard").DefaultView.Sort = "CodeFard"
+                If txt = "" Then
+                    dsForm.Tables("tblFard").DefaultView.RowFilter = ""
+                Else
+                    dsForm.Tables("tblFard").DefaultView.RowFilter = "FN Like '%" & txt & "%'"
+                End If
+
+
+            End If
+
+        End If
+
+        If txtSearchBank.Text = "" Then
+            cmbBankSanad.SelectedIndex = -1
+        End If
+    End Sub
 End Class

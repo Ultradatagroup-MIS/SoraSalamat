@@ -105,7 +105,7 @@ Partial Class frmVosolKoli
         Me.cmbsNoeSanad.Margin = New System.Windows.Forms.Padding(4)
         Me.cmbsNoeSanad.Name = "cmbsNoeSanad"
         Me.cmbsNoeSanad.Size = New System.Drawing.Size(400, 25)
-        Me.cmbsNoeSanad.TabIndex = 0
+        Me.cmbsNoeSanad.TabIndex = 1
         '
         'cmbShomarehHesab_S
         '
@@ -114,7 +114,7 @@ Partial Class frmVosolKoli
         Me.cmbShomarehHesab_S.Margin = New System.Windows.Forms.Padding(4)
         Me.cmbShomarehHesab_S.Name = "cmbShomarehHesab_S"
         Me.cmbShomarehHesab_S.Size = New System.Drawing.Size(400, 25)
-        Me.cmbShomarehHesab_S.TabIndex = 33
+        Me.cmbShomarehHesab_S.TabIndex = 2
         '
         'Label1
         '
@@ -147,7 +147,7 @@ Partial Class frmVosolKoli
         Me.mskTarikhDP.PromptChar = Global.Microsoft.VisualBasic.ChrW(32)
         Me.mskTarikhDP.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.mskTarikhDP.Size = New System.Drawing.Size(167, 24)
-        Me.mskTarikhDP.TabIndex = 35
+        Me.mskTarikhDP.TabIndex = 5
         Me.mskTarikhDP.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         Me.mskTarikhDP.TextMaskFormat = System.Windows.Forms.MaskFormat.ExcludePromptAndLiterals
         '
@@ -181,7 +181,7 @@ Partial Class frmVosolKoli
         Me.txtMablagh.Name = "txtMablagh"
         Me.txtMablagh.SignText = ""
         Me.txtMablagh.Size = New System.Drawing.Size(168, 24)
-        Me.txtMablagh.TabIndex = 55
+        Me.txtMablagh.TabIndex = 7
         '
         'txtShobehSanad
         '
@@ -246,7 +246,7 @@ Partial Class frmVosolKoli
         Me.mskTarikhSanad.PromptChar = Global.Microsoft.VisualBasic.ChrW(32)
         Me.mskTarikhSanad.RightToLeft = System.Windows.Forms.RightToLeft.No
         Me.mskTarikhSanad.Size = New System.Drawing.Size(167, 24)
-        Me.mskTarikhSanad.TabIndex = 37
+        Me.mskTarikhSanad.TabIndex = 6
         Me.mskTarikhSanad.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         Me.mskTarikhSanad.TextMaskFormat = System.Windows.Forms.MaskFormat.ExcludePromptAndLiterals
         '
@@ -403,7 +403,7 @@ Partial Class frmVosolKoli
         Me.txtSearchFard.MaxLength = 100
         Me.txtSearchFard.Name = "txtSearchFard"
         Me.txtSearchFard.Size = New System.Drawing.Size(400, 24)
-        Me.txtSearchFard.TabIndex = 69
+        Me.txtSearchFard.TabIndex = 3
         '
         'GroupBox1
         '
@@ -442,7 +442,7 @@ Partial Class frmVosolKoli
         Me.txtTozihat.MaxLength = 100
         Me.txtTozihat.Name = "txtTozihat"
         Me.txtTozihat.Size = New System.Drawing.Size(402, 24)
-        Me.txtTozihat.TabIndex = 75
+        Me.txtTozihat.TabIndex = 4
         '
         'btnNewRecord
         '
@@ -494,11 +494,11 @@ Partial Class frmVosolKoli
         'cmbShomarehHesab_B
         '
         Me.cmbShomarehHesab_B.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbShomarehHesab_B.Location = New System.Drawing.Point(73, 71)
+        Me.cmbShomarehHesab_B.Location = New System.Drawing.Point(75, 99)
         Me.cmbShomarehHesab_B.Margin = New System.Windows.Forms.Padding(4)
         Me.cmbShomarehHesab_B.Name = "cmbShomarehHesab_B"
         Me.cmbShomarehHesab_B.Size = New System.Drawing.Size(400, 25)
-        Me.cmbShomarehHesab_B.TabIndex = 72
+        Me.cmbShomarehHesab_B.TabIndex = 2
         '
         'GroupBox3
         '

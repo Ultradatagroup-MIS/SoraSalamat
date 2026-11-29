@@ -70,6 +70,10 @@ Public Class frmDaryaftiList
     Private Sub SetGridList()
         Dim col As GridEXColumn
 
+
+        If GridEXList.RootTable Is Nothing Then
+            GridEXList.RootTable = New GridEXTable()
+        End If
         With GridEXList
             .RootTable.Columns.Clear()
             .AllowEdit = InheritableBoolean.False
