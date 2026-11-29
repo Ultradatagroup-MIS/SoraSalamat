@@ -754,9 +754,9 @@ Partial Class frmVosolKoli
         '
         'btnLoad
         '
-        Me.btnLoad.Location = New System.Drawing.Point(20, 22)
+        Me.btnLoad.Location = New System.Drawing.Point(39, 26)
         Me.btnLoad.Name = "btnLoad"
-        Me.btnLoad.Size = New System.Drawing.Size(123, 28)
+        Me.btnLoad.Size = New System.Drawing.Size(204, 28)
         Me.btnLoad.TabIndex = 3
         Me.btnLoad.Text = "بازخوانی"
         Me.btnLoad.UseVisualStyleBackColor = True
