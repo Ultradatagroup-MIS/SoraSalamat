@@ -66,15 +66,14 @@ Partial Class frmDaryaftiList
         GridEXList_Layout_4.Key = "Layout5"
         GridEXList_Layout_5.Key = "Layout6"
         Me.GridEXList.Layouts.AddRange(New Janus.Windows.GridEX.GridEXLayout() {GridEXList_Layout_0, GridEXList_Layout_1, GridEXList_Layout_2, GridEXList_Layout_3, GridEXList_Layout_4, GridEXList_Layout_5})
-        Me.GridEXList.Location = New System.Drawing.Point(13, 78)
-        Me.GridEXList.Margin = New System.Windows.Forms.Padding(4)
+        Me.GridEXList.Location = New System.Drawing.Point(10, 63)
         Me.GridEXList.Name = "GridEXList"
         Me.GridEXList.Office2007ColorScheme = Janus.Windows.GridEX.Office2007ColorScheme.Blue
         Me.GridEXList.RecordNavigator = True
         Me.GridEXList.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.GridEXList.RowHeaders = Janus.Windows.GridEX.InheritableBoolean.[True]
         Me.GridEXList.SelectionMode = Janus.Windows.GridEX.SelectionMode.MultipleSelection
-        Me.GridEXList.Size = New System.Drawing.Size(774, 612)
+        Me.GridEXList.Size = New System.Drawing.Size(898, 497)
         Me.GridEXList.TabIndex = 110
         Me.GridEXList.TotalRowPosition = Janus.Windows.GridEX.TotalRowPosition.BottomFixed
         Me.GridEXList.VisualStyle = Janus.Windows.GridEX.VisualStyle.Office2007
@@ -86,30 +85,34 @@ Partial Class frmDaryaftiList
         Me.GroupBox1.Controls.Add(Me.mskAzTarikh)
         Me.GroupBox1.Controls.Add(Me.Label17)
         Me.GroupBox1.Controls.Add(Me.Label16)
-        Me.GroupBox1.Location = New System.Drawing.Point(13, 12)
+        Me.GroupBox1.Location = New System.Drawing.Point(10, 10)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(775, 59)
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.GroupBox1.Size = New System.Drawing.Size(898, 48)
         Me.GroupBox1.TabIndex = 111
         Me.GroupBox1.TabStop = False
         '
         'btnSearch
         '
         Me.btnSearch.Image = CType(resources.GetObject("btnSearch.Image"), System.Drawing.Image)
-        Me.btnSearch.Location = New System.Drawing.Point(43, 14)
+        Me.btnSearch.Location = New System.Drawing.Point(32, 11)
+        Me.btnSearch.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.btnSearch.Name = "btnSearch"
-        Me.btnSearch.Size = New System.Drawing.Size(176, 35)
+        Me.btnSearch.Size = New System.Drawing.Size(132, 28)
         Me.btnSearch.TabIndex = 116
         '
         'mskTaTarikh
         '
         Me.mskTaTarikh.AllowPromptAsInput = False
         Me.mskTaTarikh.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.mskTaTarikh.Location = New System.Drawing.Point(437, 21)
+        Me.mskTaTarikh.Location = New System.Drawing.Point(587, 17)
+        Me.mskTaTarikh.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.mskTaTarikh.Mask = "####/##/##"
         Me.mskTaTarikh.Name = "mskTaTarikh"
         Me.mskTaTarikh.PromptChar = Global.Microsoft.VisualBasic.ChrW(32)
         Me.mskTaTarikh.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.mskTaTarikh.Size = New System.Drawing.Size(65, 23)
+        Me.mskTaTarikh.Size = New System.Drawing.Size(91, 20)
         Me.mskTaTarikh.TabIndex = 115
         Me.mskTaTarikh.TextMaskFormat = System.Windows.Forms.MaskFormat.ExcludePromptAndLiterals
         '
@@ -117,12 +120,13 @@ Partial Class frmDaryaftiList
         '
         Me.mskAzTarikh.AllowPromptAsInput = False
         Me.mskAzTarikh.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.mskAzTarikh.Location = New System.Drawing.Point(610, 21)
+        Me.mskAzTarikh.Location = New System.Drawing.Point(725, 17)
+        Me.mskAzTarikh.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.mskAzTarikh.Mask = "####/##/##"
         Me.mskAzTarikh.Name = "mskAzTarikh"
         Me.mskAzTarikh.PromptChar = Global.Microsoft.VisualBasic.ChrW(32)
         Me.mskAzTarikh.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.mskAzTarikh.Size = New System.Drawing.Size(65, 23)
+        Me.mskAzTarikh.Size = New System.Drawing.Size(108, 20)
         Me.mskAzTarikh.TabIndex = 113
         Me.mskAzTarikh.TextMaskFormat = System.Windows.Forms.MaskFormat.ExcludePromptAndLiterals
         '
@@ -130,9 +134,10 @@ Partial Class frmDaryaftiList
         '
         Me.Label17.AutoSize = True
         Me.Label17.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label17.Location = New System.Drawing.Point(677, 24)
+        Me.Label17.Location = New System.Drawing.Point(833, 20)
+        Me.Label17.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(54, 16)
+        Me.Label17.Size = New System.Drawing.Size(45, 13)
         Me.Label17.TabIndex = 112
         Me.Label17.Text = "از تاريخ :"
         '
@@ -140,19 +145,21 @@ Partial Class frmDaryaftiList
         '
         Me.Label16.AutoSize = True
         Me.Label16.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label16.Location = New System.Drawing.Point(503, 25)
+        Me.Label16.Location = New System.Drawing.Point(677, 20)
+        Me.Label16.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(54, 16)
+        Me.Label16.Size = New System.Drawing.Size(44, 13)
         Me.Label16.TabIndex = 114
         Me.Label16.Text = "تا تاريخ :"
         '
         'frmDaryaftiList
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(800, 703)
+        Me.ClientSize = New System.Drawing.Size(920, 571)
         Me.Controls.Add(Me.GroupBox1)
         Me.Controls.Add(Me.GridEXList)
+        Me.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.Name = "frmDaryaftiList"
         Me.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent

@@ -73,7 +73,6 @@ Public Class frmVosolKoli
     End Sub
     Private _mandehDaryafti As Double = 0
     Private Sub btnNewRecord_Click(sender As Object, e As EventArgs) Handles btnNewRecord.Click
-        If Not IsValidForm("All") Then Exit Sub
 
         Try
             _codeAmalyat = InsertDaryafti()
@@ -765,7 +764,7 @@ Public Class frmVosolKoli
         GroupBox1.Enabled = True       ' TODO: اسم GroupBox سمت راست
         btnNewRecord.Enabled = True
         btnTasvieh.Enabled = False
-
+        txtCodeMoshtaryF.Enabled = True
         ClearForm()
     End Sub
 
@@ -784,7 +783,7 @@ Public Class frmVosolKoli
         GroupBox1.Enabled = False      ' TODO: اسم GroupBox سمت راست
         btnNewRecord.Enabled = False
         btnTasvieh.Enabled = True
-
+        txtCodeMoshtaryF.Enabled = False
         LoadMandeh()            ' Label8
         LoadPardakhti()         ' گرید پایین
         LoadFaktorMandehDar()   ' گرید فاکتورهای مانده‌دار
