@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class frmVosolKoli
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class frmVosolKoli
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmVosolKoli))
         Dim GridEXFaktor_Layout_0 As Janus.Windows.GridEX.GridEXLayout = New Janus.Windows.GridEX.GridEXLayout()
@@ -66,13 +66,16 @@ Partial Class frmVosolKoli
         Me.txtSearchFard = New System.Windows.Forms.TextBox()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.txtTozihat = New System.Windows.Forms.TextBox()
-        Me.btnNewRecord = New System.Windows.Forms.Button()
         Me.Label29 = New System.Windows.Forms.Label()
-        Me.btnCancel = New System.Windows.Forms.Button()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.cmbShomarehHesab_B = New System.Windows.Forms.ComboBox()
         Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Me.btnNewRecord = New System.Windows.Forms.Button()
+        Me.btnCancel = New System.Windows.Forms.Button()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.btnLoad = New System.Windows.Forms.Button()
+        Me.Label13 = New System.Windows.Forms.Label()
+        Me.Label8 = New System.Windows.Forms.Label()
         Me.lblNameMoshtary = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.txtCodeMoshtaryF = New System.Windows.Forms.TextBox()
@@ -80,13 +83,10 @@ Partial Class frmVosolKoli
         Me.GridEXFaktor = New Janus.Windows.GridEX.GridEX()
         Me.GroupBox5 = New System.Windows.Forms.GroupBox()
         Me.GridEXPardakhti = New Janus.Windows.GridEX.GridEX()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label13 = New System.Windows.Forms.Label()
         Me.GroupBox6 = New System.Windows.Forms.GroupBox()
         Me.GroupBox7 = New System.Windows.Forms.GroupBox()
-        Me.btnTasvieh = New System.Windows.Forms.Button()
         Me.chkOldFaktor = New System.Windows.Forms.CheckBox()
-        Me.btnLoad = New System.Windows.Forms.Button()
+        Me.btnTasvieh = New System.Windows.Forms.Button()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
@@ -444,19 +444,6 @@ Partial Class frmVosolKoli
         Me.txtTozihat.Size = New System.Drawing.Size(402, 24)
         Me.txtTozihat.TabIndex = 4
         '
-        'btnNewRecord
-        '
-        Me.btnNewRecord.AccessibleDescription = ""
-        Me.btnNewRecord.AccessibleName = ""
-        Me.btnNewRecord.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnNewRecord.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.btnNewRecord.Location = New System.Drawing.Point(371, 27)
-        Me.btnNewRecord.Margin = New System.Windows.Forms.Padding(4)
-        Me.btnNewRecord.Name = "btnNewRecord"
-        Me.btnNewRecord.Size = New System.Drawing.Size(221, 52)
-        Me.btnNewRecord.TabIndex = 73
-        Me.btnNewRecord.Text = "&ذخیره"
-        '
         'Label29
         '
         Me.Label29.AutoSize = True
@@ -466,19 +453,6 @@ Partial Class frmVosolKoli
         Me.Label29.Size = New System.Drawing.Size(84, 17)
         Me.Label29.TabIndex = 5
         Me.Label29.Text = "نوع دریافتی :"
-        '
-        'btnCancel
-        '
-        Me.btnCancel.AccessibleDescription = ""
-        Me.btnCancel.AccessibleName = ""
-        Me.btnCancel.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnCancel.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.btnCancel.Location = New System.Drawing.Point(40, 22)
-        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
-        Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(168, 52)
-        Me.btnCancel.TabIndex = 74
-        Me.btnCancel.Text = "صرفنظر / اتمام کار"
         '
         'Label3
         '
@@ -526,6 +500,32 @@ Partial Class frmVosolKoli
         Me.GroupBox3.TabIndex = 70
         Me.GroupBox3.TabStop = False
         '
+        'btnNewRecord
+        '
+        Me.btnNewRecord.AccessibleDescription = ""
+        Me.btnNewRecord.AccessibleName = ""
+        Me.btnNewRecord.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnNewRecord.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.btnNewRecord.Location = New System.Drawing.Point(371, 27)
+        Me.btnNewRecord.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnNewRecord.Name = "btnNewRecord"
+        Me.btnNewRecord.Size = New System.Drawing.Size(221, 52)
+        Me.btnNewRecord.TabIndex = 73
+        Me.btnNewRecord.Text = "&ذخیره"
+        '
+        'btnCancel
+        '
+        Me.btnCancel.AccessibleDescription = ""
+        Me.btnCancel.AccessibleName = ""
+        Me.btnCancel.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.btnCancel.Location = New System.Drawing.Point(40, 22)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnCancel.Name = "btnCancel"
+        Me.btnCancel.Size = New System.Drawing.Size(168, 52)
+        Me.btnCancel.TabIndex = 74
+        Me.btnCancel.Text = "صرفنظر / اتمام کار"
+        '
         'GroupBox2
         '
         Me.GroupBox2.Controls.Add(Me.btnLoad)
@@ -544,6 +544,39 @@ Partial Class frmVosolKoli
         Me.GroupBox2.TabIndex = 1
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "انتخاب مشتری"
+        '
+        'btnLoad
+        '
+        Me.btnLoad.Location = New System.Drawing.Point(39, 26)
+        Me.btnLoad.Name = "btnLoad"
+        Me.btnLoad.Size = New System.Drawing.Size(204, 28)
+        Me.btnLoad.TabIndex = 3
+        Me.btnLoad.Text = "بازخوانی"
+        Me.btnLoad.UseVisualStyleBackColor = True
+        '
+        'Label13
+        '
+        Me.Label13.AutoSize = True
+        Me.Label13.Location = New System.Drawing.Point(653, 27)
+        Me.Label13.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label13.Name = "Label13"
+        Me.Label13.Size = New System.Drawing.Size(42, 17)
+        Me.Label13.TabIndex = 2
+        Me.Label13.Text = "مبلغ :"
+        '
+        'Label8
+        '
+        Me.Label8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Label8.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Label8.Location = New System.Drawing.Point(364, 26)
+        Me.Label8.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label8.Name = "Label8"
+        Me.Label8.RightToLeft = System.Windows.Forms.RightToLeft.Yes
+        Me.Label8.Size = New System.Drawing.Size(281, 25)
+        Me.Label8.TabIndex = 1
+        Me.Label8.Text = "  "
+        Me.Label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'lblNameMoshtary
         '
@@ -686,30 +719,6 @@ Partial Class frmVosolKoli
         Me.GridEXPardakhti.TotalRowPosition = Janus.Windows.GridEX.TotalRowPosition.BottomFixed
         Me.GridEXPardakhti.VisualStyle = Janus.Windows.GridEX.VisualStyle.Office2007
         '
-        'Label8
-        '
-        Me.Label8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Label8.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Label8.Location = New System.Drawing.Point(364, 26)
-        Me.Label8.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.Label8.Name = "Label8"
-        Me.Label8.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.Label8.Size = New System.Drawing.Size(281, 25)
-        Me.Label8.TabIndex = 1
-        Me.Label8.Text = "  "
-        Me.Label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label13
-        '
-        Me.Label13.AutoSize = True
-        Me.Label13.Location = New System.Drawing.Point(653, 27)
-        Me.Label13.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(42, 17)
-        Me.Label13.TabIndex = 2
-        Me.Label13.Text = "مبلغ :"
-        '
         'GroupBox6
         '
         Me.GroupBox6.Controls.Add(Me.btnNewRecord)
@@ -730,16 +739,6 @@ Partial Class frmVosolKoli
         Me.GroupBox7.TabIndex = 76
         Me.GroupBox7.TabStop = False
         '
-        'btnTasvieh
-        '
-        Me.btnTasvieh.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnTasvieh.Location = New System.Drawing.Point(27, 16)
-        Me.btnTasvieh.Name = "btnTasvieh"
-        Me.btnTasvieh.Size = New System.Drawing.Size(204, 32)
-        Me.btnTasvieh.TabIndex = 0
-        Me.btnTasvieh.Text = "تسویه"
-        Me.btnTasvieh.UseVisualStyleBackColor = True
-        '
         'chkOldFaktor
         '
         Me.chkOldFaktor.AutoSize = True
@@ -752,20 +751,21 @@ Partial Class frmVosolKoli
         Me.chkOldFaktor.Text = "قدیمی ترین فاکتور"
         Me.chkOldFaktor.UseVisualStyleBackColor = True
         '
-        'btnLoad
+        'btnTasvieh
         '
-        Me.btnLoad.Location = New System.Drawing.Point(39, 26)
-        Me.btnLoad.Name = "btnLoad"
-        Me.btnLoad.Size = New System.Drawing.Size(204, 28)
-        Me.btnLoad.TabIndex = 3
-        Me.btnLoad.Text = "بازخوانی"
-        Me.btnLoad.UseVisualStyleBackColor = True
+        Me.btnTasvieh.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnTasvieh.Location = New System.Drawing.Point(27, 16)
+        Me.btnTasvieh.Name = "btnTasvieh"
+        Me.btnTasvieh.Size = New System.Drawing.Size(204, 32)
+        Me.btnTasvieh.TabIndex = 0
+        Me.btnTasvieh.Text = "تسویه"
+        Me.btnTasvieh.UseVisualStyleBackColor = True
         '
         'frmVosolKoli
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1401, 725)
+        Me.ClientSize = New System.Drawing.Size(1682, 840)
         Me.Controls.Add(Me.GroupBox7)
         Me.Controls.Add(Me.GroupBox6)
         Me.Controls.Add(Me.GroupBox5)

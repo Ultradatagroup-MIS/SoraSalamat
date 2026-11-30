@@ -87,6 +87,7 @@ Public Class frmVosolKoli
         Label8.Text = _mandehDaryafti.ToString("#,##0")
         GroupBox1.Enabled = False      ' TODO: اسم GroupBox سمت راست
         btnNewRecord.Enabled = False
+        txtCodeMoshtaryF.Enabled = False
         btnTasvieh.Enabled = True
         LoadFaktorMandehDar()
 
@@ -171,23 +172,7 @@ Public Class frmVosolKoli
         End Using
     End Function
 
-    Private Sub btnSave_Click(ByVal sender As Object, ByVal e As EventArgs) Handles btnNewRecord.Click
-        If Not IsValidForm("All") Then Return
 
-        Try
-            _codeAmalyat = InsertDaryafti()
-        Catch ex As Exception
-            MsgBox("خطا در ثبت دریافتی: " & ex.Message,
-               MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
-            Return
-        End Try
-
-        ' ثبت شد: سمت راست غیرفعال شود (فرم پاک نشود)
-        GroupBox1.Enabled = False      ' TODO: اسم GroupBox سمت راست
-        btnNewRecord.Enabled = False
-
-        ' قدم بعدی: لود فاکتورهای مانده‌دار
-    End Sub
     Private Function IsValidForm(ByVal CheckField As String) As Boolean
         IsValidForm = False
 
@@ -333,6 +318,7 @@ Public Class frmVosolKoli
 
         ClearForm()
         btnTasvieh.Enabled = False
+        txtCodeMoshtaryF.Enabled = True
         objTools.ChangeKbd(UD_Dll.mdlUtility.KBD.Latin)
     End Sub
     Private Sub LoadCombo()
@@ -451,10 +437,10 @@ Public Class frmVosolKoli
         Dim showCheck As Boolean = (noeCode = 64)
 
         cmbShomarehHesab_S.Visible = showSandogh
-
+        Label3.Visible = showSandogh
 
         cmbShomarehHesab_B.Visible = showBank
-
+        Label3.Visible = showBank
 
         GroupBox3.Visible = showCheck
 
@@ -589,7 +575,7 @@ Public Class frmVosolKoli
         col = GridEXFaktor.RootTable.Columns.Add("JamKol", ColumnType.Text)
         col.Caption = "مبلغ کل"
         col.DataMember = "JamKol"
-        col.Width = 110
+        col.Width = 150
         col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
         col.TextAlignment = TextAlignment.Far
@@ -598,7 +584,7 @@ Public Class frmVosolKoli
         col = GridEXFaktor.RootTable.Columns.Add("MandehFaktor", ColumnType.Text)
         col.Caption = "مانده فاکتور"
         col.DataMember = "MandehFaktor"
-        col.Width = 110
+        col.Width = 150
         col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
         col.TextAlignment = TextAlignment.Far
@@ -652,7 +638,7 @@ Public Class frmVosolKoli
 
             ' 4) فاکتورهای مانده‌دار دوباره لود شوند
             LoadFaktorMandehDar()
-
+            chkOldFaktor.Checked = False
         Catch ex As Exception
             MsgBox("خطا در تسویه: " & ex.Message, MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
         End Try
@@ -664,6 +650,8 @@ Public Class frmVosolKoli
             ' TODO: اسم ستون مانده در خروجی SP
             Label8.Text = CDbl(dt.Rows(0)("Mandeh")).ToString("#,##0")
         End If
+
+        btnTasvieh.Enabled = (_mandehDaryafti > 0)
     End Sub
 
     Private Sub LoadPardakhti()
@@ -740,6 +728,10 @@ Public Class frmVosolKoli
         col.DataMember = "NoeDaryafti"
         col.Width = 110
         col.EditType = EditType.NoEdit
+
+        col = GridEXPardakhti.RootTable.Columns.Add("ccAmalyatFaktor", ColumnType.Text)
+        col.DataMember = "ccAmalyatFaktor"
+        col.Visible = False
     End Sub
 
     Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
@@ -875,5 +867,36 @@ Public Class frmVosolKoli
         If txtSearchBank.Text = "" Then
             cmbBankSanad.SelectedIndex = -1
         End If
+    End Sub
+
+    Private Sub GridEXPardakhti_KeyDown(ByVal sender As Object, ByVal e As KeyEventArgs) Handles GridEXPardakhti.KeyDown
+        If e.KeyCode <> Keys.Delete Then Return
+        If _codeAmalyat = 0 Then Return
+
+        Dim gr As GridEXRow = GridEXPardakhti.GetRow()
+        If gr Is Nothing OrElse gr.RowType <> RowType.Record Then Return
+
+        If MsgBox("این پرداختی حذف شود؟",
+                  MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then Return
+
+        Try
+            Using cn As New SqlConnection(ConnectionString)
+                Using cmd As New SqlCommand("[Treasury].[spVosolFaktor_DaryaftKoli_DeletePardakhti]", cn)
+                    cmd.CommandType = CommandType.StoredProcedure
+                    cmd.Parameters.AddWithValue("@CodeAmalyat", _codeAmalyat)
+                    cmd.Parameters.AddWithValue("@ccAmalyatFaktor", CLng(gr.Cells("ccAmalyatFaktor").Value))
+                    cn.Open()
+                    cmd.ExecuteNonQuery()
+                End Using
+            End Using
+
+            LoadMandeh()             ' Label8
+            LoadPardakhti()          ' گرید پایین
+            LoadFaktorMandehDar()    ' گرید فاکتورها
+
+            e.Handled = True
+        Catch ex As Exception
+            MsgBox("خطا در حذف: " & ex.Message, MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
+        End Try
     End Sub
 End Class
