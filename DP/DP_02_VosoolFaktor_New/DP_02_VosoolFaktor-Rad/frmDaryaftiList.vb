@@ -87,25 +87,25 @@ Public Class frmDaryaftiList
         col = GridEXList.RootTable.Columns.Add("CodeAmalyat", ColumnType.Text)
         col.Caption = "شناسه"
         col.DataMember = "CodeAmalyat"
-        col.Width = 80
+        col.Width = 100
         col.EditType = EditType.NoEdit
 
         col = GridEXList.RootTable.Columns.Add("TarikhDP", ColumnType.Text)
         col.Caption = "تاریخ دریافت"
         col.DataMember = "TarikhDP"
-        col.Width = 90
+        col.Width = 100
         col.EditType = EditType.NoEdit
 
         col = GridEXList.RootTable.Columns.Add("NoeDaryafti", ColumnType.Text)
         col.Caption = "نوع دریافتی"
         col.DataMember = "NoeDaryafti"
-        col.Width = 110
+        col.Width = 200
         col.EditType = EditType.NoEdit
 
         col = GridEXList.RootTable.Columns.Add("NameMoshtary", ColumnType.Text)
         col.Caption = "مشتری"
         col.DataMember = "NameMoshtary"
-        col.Width = 200
+        col.Width = 250
         col.EditType = EditType.NoEdit
 
         col = GridEXList.RootTable.Columns.Add("Mablagh", ColumnType.Text)
@@ -114,7 +114,7 @@ Public Class frmDaryaftiList
         col.Width = 110
         col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
-        col.TextAlignment = TextAlignment.Far
+        col.TextAlignment = TextAlignment.Center
 
         col = GridEXList.RootTable.Columns.Add("Mandeh", ColumnType.Text)
         col.Caption = "مانده تخصیص‌نیافته"
@@ -122,7 +122,8 @@ Public Class frmDaryaftiList
         col.Width = 120
         col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
-        col.TextAlignment = TextAlignment.Far
+        col.TextAlignment = TextAlignment.Center
+
 
         col = GridEXList.RootTable.Columns.Add("ccMoshtary", ColumnType.Text)
         col.DataMember = "ccMoshtary"

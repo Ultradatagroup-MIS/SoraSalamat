@@ -73,23 +73,23 @@ Public Class frmVosolKoli
     End Sub
     Private _mandehDaryafti As Double = 0
     Private Sub btnNewRecord_Click(sender As Object, e As EventArgs) Handles btnNewRecord.Click
+        If Not IsValidForm("All") Then Return
 
         Try
             _codeAmalyat = InsertDaryafti()
         Catch ex As Exception
             MsgBox("خطا در ثبت دریافتی: " & ex.Message,
-                   MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
+               MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
             Return
         End Try
 
-        _mandehDaryafti = CDbl(txtMablagh.Text.Replace(",", ""))
-        Label8.Text = _mandehDaryafti.ToString("#,##0")
-        GroupBox1.Enabled = False      ' TODO: اسم GroupBox سمت راست
+        GroupBox1.Enabled = False
         btnNewRecord.Enabled = False
         txtCodeMoshtaryF.Enabled = False
-        btnTasvieh.Enabled = True
-        LoadFaktorMandehDar()
 
+        LoadMandeh()            ' _mandehDaryafti و Label8 و btnTasvieh.Enabled
+        LoadPardakhti()         ' گرید پایین (خالی ولی با ستون‌ها)
+        LoadFaktorMandehDar()
     End Sub
     Private _codeAmalyat As Long = 0
 
@@ -274,9 +274,10 @@ Public Class frmVosolKoli
 
         ' ---------- مبلغ ----------
         If CheckField = "txtMablagh" Or CheckField = "All" Then
-            If txtMablagh.Text.Length = 0 Then
-                ErrPro.SetError(txtMablagh, "مبلغ را وارد کنيد")
-                MsgBox("مبلغ را وارد کنيد", MsgBoxStyle.OkOnly + MsgBoxStyle.MsgBoxRight + MsgBoxStyle.MsgBoxRtlReading + MsgBoxStyle.Information, "ذخيره")
+            Dim amount As Decimal
+            If Not Decimal.TryParse(txtMablagh.Text.Replace(",", ""), amount) OrElse amount <= 0 Then
+                ErrPro.SetError(txtMablagh, "مبلغ را به‌درستی وارد کنيد")
+                MsgBox("مبلغ را به‌درستی وارد کنيد", MsgBoxStyle.OkOnly + MsgBoxStyle.MsgBoxRight + MsgBoxStyle.MsgBoxRtlReading + MsgBoxStyle.Information, "ذخيره")
                 txtMablagh.Focus()
                 Exit Function
             End If
@@ -314,11 +315,15 @@ Public Class frmVosolKoli
         _loading = True
         LoadCombo()
         _loading = False
-
+        Me.ActiveControl = txtCodeMoshtaryF
         ClearForm()
         btnTasvieh.Enabled = False
         txtCodeMoshtaryF.Enabled = True
         objTools.ChangeKbd(UD_Dll.mdlUtility.KBD.Latin)
+        SetTabOrder()
+    End Sub
+    Private Sub frmVosolKoli_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        txtCodeMoshtaryF.Focus()
     End Sub
     Private Sub LoadCombo()
         Try
@@ -437,10 +442,11 @@ Public Class frmVosolKoli
 
         cmbShomarehHesab_S.Visible = showSandogh
         Label3.Visible = showSandogh
+        Label1.Visible = showBank
 
         cmbShomarehHesab_B.Visible = showBank
         Label3.Visible = showBank
-
+        Label1.Visible = showSandogh
         GroupBox3.Visible = showCheck
 
         ' مقدار کنترل‌های مخفی‌شده پاک بشه تا اشتباهاً ذخیره نشه
@@ -473,11 +479,14 @@ Public Class frmVosolKoli
         txtCodeMoshtaryF.Text = ""
         txtCodeMoshtaryF.Tag = Nothing
         lblNameMoshtary.Text = ""
+        txtTozihat.Text = ""
+        txtSearchFard.Text = ""
 
         ' ---------- ثبت دریافتی ----------
         cmbsNoeSanad.SelectedIndex = -1
         cmbShomarehHesab_S.SelectedIndex = -1
         cmbShomarehHesab_B.SelectedIndex = -1
+        cmbFard.SelectedIndex = -1
         cmbFard.SelectedIndex = -1
         If cmbBankSanad.Items.Count > 0 Then cmbBankSanad.SelectedIndex = 0
 
@@ -501,7 +510,7 @@ Public Class frmVosolKoli
         _loading = False
 
         SetVisibilityByNoeSanad()
-        txtCodeMoshtaryF.Focus()
+        Me.ActiveControl = txtCodeMoshtaryF
     End Sub
     Private _dtFaktor As DataTable
 
@@ -646,8 +655,10 @@ Public Class frmVosolKoli
         Dim dt As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_Mandeh]",
                                      New SqlParameter("@CodeAmalyat", _codeAmalyat))     ' TODO: اسم SP و پارامتر
         If dt.Rows.Count > 0 Then
-            ' TODO: اسم ستون مانده در خروجی SP
-            Label8.Text = CDbl(dt.Rows(0)("Mandeh")).ToString("#,##0")
+            _mandehDaryafti = CDbl(dt.Rows(0)("Mandeh"))
+            Label8.Text = _mandehDaryafti.ToString("#,##0")
+        Else
+            _mandehDaryafti = 0
         End If
 
         btnTasvieh.Enabled = (_mandehDaryafti > 0)
@@ -710,7 +721,7 @@ Public Class frmVosolKoli
         col.Width = 110
         col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
-        col.TextAlignment = TextAlignment.Far
+        col.TextAlignment = TextAlignment.Center
 
         ' ---- مبلغ بسته‌شده ----
         col = GridEXPardakhti.RootTable.Columns.Add("MablaghBastehShodeh", ColumnType.Text)
@@ -719,13 +730,13 @@ Public Class frmVosolKoli
         col.Width = 110
         col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
-        col.TextAlignment = TextAlignment.Far
+        col.TextAlignment = TextAlignment.Center
 
         ' ---- نوع دریافتی ----
         col = GridEXPardakhti.RootTable.Columns.Add("NoeDaryafti", ColumnType.Text)
         col.Caption = "نوع دریافتی"
         col.DataMember = "NoeDaryafti"
-        col.Width = 110
+        col.Width = 200
         col.EditType = EditType.NoEdit
 
         col = GridEXPardakhti.RootTable.Columns.Add("ccAmalyatFaktor", ColumnType.Text)
@@ -897,5 +908,47 @@ Public Class frmVosolKoli
         Catch ex As Exception
             MsgBox("خطا در حذف: " & ex.Message, MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
         End Try
+    End Sub
+    Private Sub GoNextFromMablagh()
+        If GroupBox3.Visible Then
+            mskSeriAdadi.Focus()
+        Else
+            btnNewRecord.Focus()
+        End If
+    End Sub
+
+    Private Sub txtMablagh_KeyDown(ByVal sender As Object, ByVal e As KeyEventArgs) Handles txtMablagh.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            e.Handled = True
+            e.SuppressKeyPress = True
+            GoNextFromMablagh()
+        End If
+    End Sub
+
+    Private Sub txtMablagh_PreviewKeyDown(ByVal sender As Object, ByVal e As PreviewKeyDownEventArgs) Handles txtMablagh.PreviewKeyDown
+        If e.KeyCode = Keys.Tab AndAlso Not e.Shift Then
+            e.IsInputKey = True          ' جلوگیری از Tab پیش‌فرض
+            GoNextFromMablagh()
+        End If
+    End Sub
+
+    Private Sub SetTabOrder()
+        ' ترتیب بین GroupBoxها (اول مشتری، بعد ثبت دریافتی)
+        ' TODO: اگه GroupBox مشتری اسم دیگه‌ای داره، اینجا جایگزین کنید (مثلاً GroupBoxMoshtary)
+        GroupBox1.TabIndex = 1
+
+        ' داخل GroupBox ثبت دریافتی
+        cmbsNoeSanad.TabIndex = 0
+        cmbShomarehHesab_S.TabIndex = 1
+        cmbShomarehHesab_B.TabIndex = 2
+        cmbFard.TabIndex = 3
+        txtTozihat.TabIndex = 4
+        mskTarikhDP.TabIndex = 5
+        mskTarikhSanad.TabIndex = 6
+        txtMablagh.TabIndex = 7
+
+        ' بعد از ثبت دریافتی: فیلدهای چک
+        GroupBox3.TabIndex = 2
+        mskSeriAdadi.TabIndex = 0
     End Sub
 End Class
