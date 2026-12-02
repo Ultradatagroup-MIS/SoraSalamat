@@ -320,7 +320,7 @@ Public Class frmVosolKoli
         btnTasvieh.Enabled = False
         txtCodeMoshtaryF.Enabled = True
         objTools.ChangeKbd(UD_Dll.mdlUtility.KBD.Latin)
-        SetTabOrder()
+
     End Sub
     Private Sub frmVosolKoli_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         txtCodeMoshtaryF.Focus()
@@ -569,14 +569,14 @@ Public Class frmVosolKoli
         col = GridEXFaktor.RootTable.Columns.Add("FaktorShomareh", ColumnType.Text)
         col.Caption = "شماره فاکتور"
         col.DataMember = "FaktorShomareh"
-        col.Width = 100
+        col.Width = 120
         col.EditType = EditType.NoEdit
 
         ' ---- تاریخ فاکتور ----
         col = GridEXFaktor.RootTable.Columns.Add("FaktorTarikh", ColumnType.Text)
         col.Caption = "تاریخ فاکتور"
         col.DataMember = "FaktorTarikh"
-        col.Width = 90
+        col.Width = 120
         col.EditType = EditType.NoEdit
 
         ' ---- مبلغ کل ----
@@ -586,7 +586,8 @@ Public Class frmVosolKoli
         col.Width = 150
         col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
-        col.TextAlignment = TextAlignment.Far
+        col.TextAlignment = TextAlignment.Center
+
 
         ' ---- مانده فاکتور ----
         col = GridEXFaktor.RootTable.Columns.Add("MandehFaktor", ColumnType.Text)
@@ -595,7 +596,7 @@ Public Class frmVosolKoli
         col.Width = 150
         col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
-        col.TextAlignment = TextAlignment.Far
+        col.TextAlignment = TextAlignment.Center
     End Sub
     Private _dtPardakhti As DataTable
 
@@ -918,7 +919,7 @@ Public Class frmVosolKoli
     End Sub
 
     Private Sub txtMablagh_KeyDown(ByVal sender As Object, ByVal e As KeyEventArgs) Handles txtMablagh.KeyDown
-        If e.KeyCode = Keys.Enter Then
+        If e.KeyCode = Keys.Tab Then
             e.Handled = True
             e.SuppressKeyPress = True
             GoNextFromMablagh()
@@ -931,24 +932,19 @@ Public Class frmVosolKoli
             GoNextFromMablagh()
         End If
     End Sub
-
-    Private Sub SetTabOrder()
-        ' ترتیب بین GroupBoxها (اول مشتری، بعد ثبت دریافتی)
-        ' TODO: اگه GroupBox مشتری اسم دیگه‌ای داره، اینجا جایگزین کنید (مثلاً GroupBoxMoshtary)
-        GroupBox1.TabIndex = 1
-
-        ' داخل GroupBox ثبت دریافتی
-        cmbsNoeSanad.TabIndex = 0
-        cmbShomarehHesab_S.TabIndex = 1
-        cmbShomarehHesab_B.TabIndex = 2
-        cmbFard.TabIndex = 3
-        txtTozihat.TabIndex = 4
-        mskTarikhDP.TabIndex = 5
-        mskTarikhSanad.TabIndex = 6
-        txtMablagh.TabIndex = 7
-
-        ' بعد از ثبت دریافتی: فیلدهای چک
-        GroupBox3.TabIndex = 2
-        mskSeriAdadi.TabIndex = 0
+    Private Sub chkElectronic_PreviewKeyDown(ByVal sender As Object, ByVal e As PreviewKeyDownEventArgs) Handles chkElectronic.PreviewKeyDown
+        If e.KeyCode = Keys.Tab AndAlso Not e.Shift Then
+            e.IsInputKey = True
+            btnNewRecord.Focus()
+        End If
     End Sub
+
+    Private Sub chkElectronic_KeyDown(ByVal sender As Object, ByVal e As KeyEventArgs) Handles chkElectronic.KeyDown
+        If e.KeyCode = Keys.Tab Then
+            e.Handled = True
+            e.SuppressKeyPress = True
+            btnNewRecord.Focus()
+        End If
+    End Sub
+
 End Class

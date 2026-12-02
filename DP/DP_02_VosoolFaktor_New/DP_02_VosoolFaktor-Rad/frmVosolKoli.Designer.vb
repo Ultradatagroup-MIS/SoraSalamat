@@ -76,9 +76,6 @@ Partial Class frmVosolKoli
         Me.btnLoad = New System.Windows.Forms.Button()
         Me.Label13 = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
-        Me.lblNameMoshtary = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.txtCodeMoshtaryF = New System.Windows.Forms.TextBox()
         Me.GroupBox4 = New System.Windows.Forms.GroupBox()
         Me.GridEXFaktor = New Janus.Windows.GridEX.GridEX()
         Me.GroupBox5 = New System.Windows.Forms.GroupBox()
@@ -87,6 +84,9 @@ Partial Class frmVosolKoli
         Me.GroupBox7 = New System.Windows.Forms.GroupBox()
         Me.chkOldFaktor = New System.Windows.Forms.CheckBox()
         Me.btnTasvieh = New System.Windows.Forms.Button()
+        Me.lblNameMoshtary = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.txtCodeMoshtaryF = New System.Windows.Forms.TextBox()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
@@ -101,7 +101,7 @@ Partial Class frmVosolKoli
         'cmbsNoeSanad
         '
         Me.cmbsNoeSanad.FormattingEnabled = True
-        Me.cmbsNoeSanad.Location = New System.Drawing.Point(104, 20)
+        Me.cmbsNoeSanad.Location = New System.Drawing.Point(104, 84)
         Me.cmbsNoeSanad.Name = "cmbsNoeSanad"
         Me.cmbsNoeSanad.Size = New System.Drawing.Size(301, 21)
         Me.cmbsNoeSanad.TabIndex = 2
@@ -109,7 +109,7 @@ Partial Class frmVosolKoli
         'cmbShomarehHesab_S
         '
         Me.cmbShomarehHesab_S.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbShomarehHesab_S.Location = New System.Drawing.Point(104, 80)
+        Me.cmbShomarehHesab_S.Location = New System.Drawing.Point(104, 144)
         Me.cmbShomarehHesab_S.Name = "cmbShomarehHesab_S"
         Me.cmbShomarehHesab_S.Size = New System.Drawing.Size(301, 21)
         Me.cmbShomarehHesab_S.TabIndex = 2
@@ -117,7 +117,7 @@ Partial Class frmVosolKoli
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(408, 84)
+        Me.Label1.Location = New System.Drawing.Point(408, 148)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(48, 13)
         Me.Label1.TabIndex = 32
@@ -127,7 +127,7 @@ Partial Class frmVosolKoli
         'lblTarikhDP
         '
         Me.lblTarikhDP.AutoSize = True
-        Me.lblTarikhDP.Location = New System.Drawing.Point(408, 191)
+        Me.lblTarikhDP.Location = New System.Drawing.Point(408, 255)
         Me.lblTarikhDP.Name = "lblTarikhDP"
         Me.lblTarikhDP.Size = New System.Drawing.Size(68, 13)
         Me.lblTarikhDP.TabIndex = 34
@@ -136,7 +136,7 @@ Partial Class frmVosolKoli
         '
         'mskTarikhDP
         '
-        Me.mskTarikhDP.Location = New System.Drawing.Point(279, 187)
+        Me.mskTarikhDP.Location = New System.Drawing.Point(279, 251)
         Me.mskTarikhDP.Mask = "####/##/##"
         Me.mskTarikhDP.Name = "mskTarikhDP"
         Me.mskTarikhDP.PromptChar = Global.Microsoft.VisualBasic.ChrW(32)
@@ -149,7 +149,7 @@ Partial Class frmVosolKoli
         'cmbFard
         '
         Me.cmbFard.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbFard.Location = New System.Drawing.Point(104, 133)
+        Me.cmbFard.Location = New System.Drawing.Point(104, 197)
         Me.cmbFard.Name = "cmbFard"
         Me.cmbFard.Size = New System.Drawing.Size(301, 21)
         Me.cmbFard.TabIndex = 4
@@ -157,7 +157,7 @@ Partial Class frmVosolKoli
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Location = New System.Drawing.Point(408, 111)
+        Me.Label5.Location = New System.Drawing.Point(408, 175)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(61, 13)
         Me.Label5.TabIndex = 38
@@ -168,7 +168,7 @@ Partial Class frmVosolKoli
         '
         Me.txtMablagh.FloatLength = CType(0, Byte)
         Me.txtMablagh.FloatSign = "/"
-        Me.txtMablagh.Location = New System.Drawing.Point(279, 241)
+        Me.txtMablagh.Location = New System.Drawing.Point(279, 305)
         Me.txtMablagh.MaxLength = CType(20, Byte)
         Me.txtMablagh.Name = "txtMablagh"
         Me.txtMablagh.SignText = ""
@@ -182,7 +182,7 @@ Partial Class frmVosolKoli
         Me.txtShobehSanad.MaxLength = 30
         Me.txtShobehSanad.Name = "txtShobehSanad"
         Me.txtShobehSanad.Size = New System.Drawing.Size(116, 23)
-        Me.txtShobehSanad.TabIndex = 51
+        Me.txtShobehSanad.TabIndex = 5
         '
         'Label7
         '
@@ -201,7 +201,7 @@ Partial Class frmVosolKoli
         Me.txtCodeShobehSanad.MaxLength = 10
         Me.txtCodeShobehSanad.Name = "txtCodeShobehSanad"
         Me.txtCodeShobehSanad.Size = New System.Drawing.Size(116, 23)
-        Me.txtCodeShobehSanad.TabIndex = 53
+        Me.txtCodeShobehSanad.TabIndex = 5
         Me.txtCodeShobehSanad.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
         'Label6
@@ -217,7 +217,7 @@ Partial Class frmVosolKoli
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Location = New System.Drawing.Point(408, 218)
+        Me.Label10.Location = New System.Drawing.Point(408, 282)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(79, 13)
         Me.Label10.TabIndex = 36
@@ -226,7 +226,7 @@ Partial Class frmVosolKoli
         '
         'mskTarikhSanad
         '
-        Me.mskTarikhSanad.Location = New System.Drawing.Point(279, 214)
+        Me.mskTarikhSanad.Location = New System.Drawing.Point(279, 278)
         Me.mskTarikhSanad.Mask = "####/##/##"
         Me.mskTarikhSanad.Name = "mskTarikhSanad"
         Me.mskTarikhSanad.PromptChar = Global.Microsoft.VisualBasic.ChrW(32)
@@ -242,7 +242,7 @@ Partial Class frmVosolKoli
         Me.txtShomarehSanad.MaxLength = 12
         Me.txtShomarehSanad.Name = "txtShomarehSanad"
         Me.txtShomarehSanad.Size = New System.Drawing.Size(126, 21)
-        Me.txtShomarehSanad.TabIndex = 41
+        Me.txtShomarehSanad.TabIndex = 4
         Me.txtShomarehSanad.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
         'cmbBankSanad
@@ -251,7 +251,7 @@ Partial Class frmVosolKoli
         Me.cmbBankSanad.Location = New System.Drawing.Point(11, 96)
         Me.cmbBankSanad.Name = "cmbBankSanad"
         Me.cmbBankSanad.Size = New System.Drawing.Size(116, 21)
-        Me.cmbBankSanad.TabIndex = 47
+        Me.cmbBankSanad.TabIndex = 7
         '
         'Label11
         '
@@ -280,7 +280,7 @@ Partial Class frmVosolKoli
         Me.txtShomarehHesabSanad.MaxLength = 25
         Me.txtShomarehHesabSanad.Name = "txtShomarehHesabSanad"
         Me.txtShomarehHesabSanad.Size = New System.Drawing.Size(126, 23)
-        Me.txtShomarehHesabSanad.TabIndex = 43
+        Me.txtShomarehHesabSanad.TabIndex = 3
         Me.txtShomarehHesabSanad.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
         'Label9
@@ -296,7 +296,7 @@ Partial Class frmVosolKoli
         'Label14
         '
         Me.Label14.AutoSize = True
-        Me.Label14.Location = New System.Drawing.Point(408, 245)
+        Me.Label14.Location = New System.Drawing.Point(408, 309)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(34, 13)
         Me.Label14.TabIndex = 54
@@ -306,7 +306,7 @@ Partial Class frmVosolKoli
         'Label12
         '
         Me.Label12.AutoSize = True
-        Me.Label12.Location = New System.Drawing.Point(407, 165)
+        Me.Label12.Location = New System.Drawing.Point(407, 229)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(37, 13)
         Me.Label12.TabIndex = 59
@@ -319,7 +319,7 @@ Partial Class frmVosolKoli
         Me.chkElectronic.Location = New System.Drawing.Point(229, 132)
         Me.chkElectronic.Name = "chkElectronic"
         Me.chkElectronic.Size = New System.Drawing.Size(97, 17)
-        Me.chkElectronic.TabIndex = 64
+        Me.chkElectronic.TabIndex = 9
         Me.chkElectronic.Text = "چک الکترونیکی"
         Me.chkElectronic.UseVisualStyleBackColor = True
         '
@@ -329,7 +329,7 @@ Partial Class frmVosolKoli
         Me.txtSayadi.MaxLength = 16
         Me.txtSayadi.Name = "txtSayadi"
         Me.txtSayadi.Size = New System.Drawing.Size(126, 21)
-        Me.txtSayadi.TabIndex = 57
+        Me.txtSayadi.TabIndex = 2
         '
         'Label18
         '
@@ -358,7 +358,7 @@ Partial Class frmVosolKoli
         Me.mskSeriAdadi.Name = "mskSeriAdadi"
         Me.mskSeriAdadi.PromptChar = Global.Microsoft.VisualBasic.ChrW(32)
         Me.mskSeriAdadi.Size = New System.Drawing.Size(126, 21)
-        Me.mskSeriAdadi.TabIndex = 67
+        Me.mskSeriAdadi.TabIndex = 1
         '
         'txtSearchBank
         '
@@ -366,11 +366,11 @@ Partial Class frmVosolKoli
         Me.txtSearchBank.MaxLength = 100
         Me.txtSearchBank.Name = "txtSearchBank"
         Me.txtSearchBank.Size = New System.Drawing.Size(116, 21)
-        Me.txtSearchBank.TabIndex = 68
+        Me.txtSearchBank.TabIndex = 6
         '
         'txtSearchFard
         '
-        Me.txtSearchFard.Location = New System.Drawing.Point(104, 108)
+        Me.txtSearchFard.Location = New System.Drawing.Point(104, 172)
         Me.txtSearchFard.MaxLength = 100
         Me.txtSearchFard.Name = "txtSearchFard"
         Me.txtSearchFard.Size = New System.Drawing.Size(301, 21)
@@ -379,6 +379,9 @@ Partial Class frmVosolKoli
         'GroupBox1
         '
         Me.GroupBox1.BackColor = System.Drawing.Color.PaleTurquoise
+        Me.GroupBox1.Controls.Add(Me.lblNameMoshtary)
+        Me.GroupBox1.Controls.Add(Me.Label2)
+        Me.GroupBox1.Controls.Add(Me.txtCodeMoshtaryF)
         Me.GroupBox1.Controls.Add(Me.txtTozihat)
         Me.GroupBox1.Controls.Add(Me.Label29)
         Me.GroupBox1.Controls.Add(Me.cmbsNoeSanad)
@@ -398,17 +401,17 @@ Partial Class frmVosolKoli
         Me.GroupBox1.Controls.Add(Me.Label10)
         Me.GroupBox1.Controls.Add(Me.mskTarikhSanad)
         Me.GroupBox1.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox1.Location = New System.Drawing.Point(668, 68)
+        Me.GroupBox1.Location = New System.Drawing.Point(668, 14)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.GroupBox1.Size = New System.Drawing.Size(512, 524)
+        Me.GroupBox1.Size = New System.Drawing.Size(512, 578)
         Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "ثبت دریافتی ها"
         '
         'txtTozihat
         '
-        Me.txtTozihat.Location = New System.Drawing.Point(104, 159)
+        Me.txtTozihat.Location = New System.Drawing.Point(104, 223)
         Me.txtTozihat.Margin = New System.Windows.Forms.Padding(2)
         Me.txtTozihat.MaxLength = 100
         Me.txtTozihat.Name = "txtTozihat"
@@ -418,7 +421,7 @@ Partial Class frmVosolKoli
         'Label29
         '
         Me.Label29.AutoSize = True
-        Me.Label29.Location = New System.Drawing.Point(428, 24)
+        Me.Label29.Location = New System.Drawing.Point(428, 88)
         Me.Label29.Name = "Label29"
         Me.Label29.Size = New System.Drawing.Size(67, 13)
         Me.Label29.TabIndex = 5
@@ -427,7 +430,7 @@ Partial Class frmVosolKoli
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(409, 84)
+        Me.Label3.Location = New System.Drawing.Point(409, 148)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(78, 13)
         Me.Label3.TabIndex = 71
@@ -437,7 +440,7 @@ Partial Class frmVosolKoli
         'cmbShomarehHesab_B
         '
         Me.cmbShomarehHesab_B.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbShomarehHesab_B.Location = New System.Drawing.Point(105, 80)
+        Me.cmbShomarehHesab_B.Location = New System.Drawing.Point(105, 144)
         Me.cmbShomarehHesab_B.Name = "cmbShomarehHesab_B"
         Me.cmbShomarehHesab_B.Size = New System.Drawing.Size(301, 21)
         Me.cmbShomarehHesab_B.TabIndex = 3
@@ -461,7 +464,7 @@ Partial Class frmVosolKoli
         Me.GroupBox3.Controls.Add(Me.Label18)
         Me.GroupBox3.Controls.Add(Me.Label7)
         Me.GroupBox3.Controls.Add(Me.txtSayadi)
-        Me.GroupBox3.Location = New System.Drawing.Point(79, 296)
+        Me.GroupBox3.Location = New System.Drawing.Point(79, 360)
         Me.GroupBox3.Name = "GroupBox3"
         Me.GroupBox3.Size = New System.Drawing.Size(414, 155)
         Me.GroupBox3.TabIndex = 70
@@ -500,17 +503,13 @@ Partial Class frmVosolKoli
         Me.GroupBox2.Controls.Add(Me.btnLoad)
         Me.GroupBox2.Controls.Add(Me.Label13)
         Me.GroupBox2.Controls.Add(Me.Label8)
-        Me.GroupBox2.Controls.Add(Me.lblNameMoshtary)
-        Me.GroupBox2.Controls.Add(Me.Label2)
-        Me.GroupBox2.Controls.Add(Me.txtCodeMoshtaryF)
         Me.GroupBox2.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox2.Location = New System.Drawing.Point(3, 8)
         Me.GroupBox2.Name = "GroupBox2"
         Me.GroupBox2.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.GroupBox2.Size = New System.Drawing.Size(1177, 54)
-        Me.GroupBox2.TabIndex = 1
+        Me.GroupBox2.Size = New System.Drawing.Size(642, 54)
+        Me.GroupBox2.TabIndex = 100
         Me.GroupBox2.TabStop = False
-        Me.GroupBox2.Text = "انتخاب مشتری"
         '
         'btnLoad
         '
@@ -544,38 +543,6 @@ Partial Class frmVosolKoli
         Me.Label8.TabIndex = 1
         Me.Label8.Text = "  "
         Me.Label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'lblNameMoshtary
-        '
-        Me.lblNameMoshtary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.lblNameMoshtary.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNameMoshtary.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.lblNameMoshtary.Location = New System.Drawing.Point(665, 18)
-        Me.lblNameMoshtary.Name = "lblNameMoshtary"
-        Me.lblNameMoshtary.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.lblNameMoshtary.Size = New System.Drawing.Size(262, 21)
-        Me.lblNameMoshtary.TabIndex = 0
-        Me.lblNameMoshtary.Text = "  "
-        Me.lblNameMoshtary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(1102, 22)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(48, 13)
-        Me.Label2.TabIndex = 0
-        Me.Label2.Text = "مشتری:"
-        '
-        'txtCodeMoshtaryF
-        '
-        Me.txtCodeMoshtaryF.BackColor = System.Drawing.SystemColors.InactiveCaption
-        Me.txtCodeMoshtaryF.Location = New System.Drawing.Point(938, 18)
-        Me.txtCodeMoshtaryF.MaxLength = 15
-        Me.txtCodeMoshtaryF.Name = "txtCodeMoshtaryF"
-        Me.txtCodeMoshtaryF.Size = New System.Drawing.Size(133, 21)
-        Me.txtCodeMoshtaryF.TabIndex = 1
-        Me.txtCodeMoshtaryF.Text = " "
         '
         'GroupBox4
         '
@@ -727,6 +694,38 @@ Partial Class frmVosolKoli
         Me.btnTasvieh.Text = "تسویه"
         Me.btnTasvieh.UseVisualStyleBackColor = False
         '
+        'lblNameMoshtary
+        '
+        Me.lblNameMoshtary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.lblNameMoshtary.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblNameMoshtary.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.lblNameMoshtary.Location = New System.Drawing.Point(19, 27)
+        Me.lblNameMoshtary.Name = "lblNameMoshtary"
+        Me.lblNameMoshtary.RightToLeft = System.Windows.Forms.RightToLeft.Yes
+        Me.lblNameMoshtary.Size = New System.Drawing.Size(262, 21)
+        Me.lblNameMoshtary.TabIndex = 72
+        Me.lblNameMoshtary.Text = "  "
+        Me.lblNameMoshtary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Location = New System.Drawing.Point(431, 31)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(48, 13)
+        Me.Label2.TabIndex = 73
+        Me.Label2.Text = "مشتری:"
+        '
+        'txtCodeMoshtaryF
+        '
+        Me.txtCodeMoshtaryF.BackColor = System.Drawing.SystemColors.InactiveCaption
+        Me.txtCodeMoshtaryF.Location = New System.Drawing.Point(292, 27)
+        Me.txtCodeMoshtaryF.MaxLength = 15
+        Me.txtCodeMoshtaryF.Name = "txtCodeMoshtaryF"
+        Me.txtCodeMoshtaryF.Size = New System.Drawing.Size(133, 21)
+        Me.txtCodeMoshtaryF.TabIndex = 1
+        Me.txtCodeMoshtaryF.Text = " "
+        '
         'frmVosolKoli
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -787,9 +786,6 @@ Partial Class frmVosolKoli
     Friend WithEvents txtSearchFard As TextBox
     Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents GroupBox2 As GroupBox
-    Friend WithEvents lblNameMoshtary As Label
-    Friend WithEvents Label2 As Label
-    Friend WithEvents txtCodeMoshtaryF As TextBox
     Friend WithEvents Label29 As Label
     Friend WithEvents GroupBox3 As GroupBox
     Friend WithEvents Label3 As Label
@@ -808,4 +804,7 @@ Partial Class frmVosolKoli
     Friend WithEvents btnTasvieh As Button
     Friend WithEvents chkOldFaktor As CheckBox
     Friend WithEvents btnLoad As Button
+    Friend WithEvents lblNameMoshtary As Label
+    Friend WithEvents Label2 As Label
+    Friend WithEvents txtCodeMoshtaryF As TextBox
 End Class
