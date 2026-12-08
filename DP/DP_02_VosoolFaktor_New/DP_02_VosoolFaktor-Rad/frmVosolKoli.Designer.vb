@@ -65,6 +65,9 @@ Partial Class frmVosolKoli
         Me.txtSearchBank = New System.Windows.Forms.TextBox()
         Me.txtSearchFard = New System.Windows.Forms.TextBox()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.lblNameMoshtary = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.txtCodeMoshtaryF = New System.Windows.Forms.TextBox()
         Me.txtTozihat = New System.Windows.Forms.TextBox()
         Me.Label29 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -84,9 +87,7 @@ Partial Class frmVosolKoli
         Me.GroupBox7 = New System.Windows.Forms.GroupBox()
         Me.chkOldFaktor = New System.Windows.Forms.CheckBox()
         Me.btnTasvieh = New System.Windows.Forms.Button()
-        Me.lblNameMoshtary = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.txtCodeMoshtaryF = New System.Windows.Forms.TextBox()
+        Me.btnEdit = New System.Windows.Forms.Button()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox3.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
@@ -409,6 +410,38 @@ Partial Class frmVosolKoli
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "ثبت دریافتی ها"
         '
+        'lblNameMoshtary
+        '
+        Me.lblNameMoshtary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.lblNameMoshtary.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblNameMoshtary.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.lblNameMoshtary.Location = New System.Drawing.Point(19, 27)
+        Me.lblNameMoshtary.Name = "lblNameMoshtary"
+        Me.lblNameMoshtary.RightToLeft = System.Windows.Forms.RightToLeft.Yes
+        Me.lblNameMoshtary.Size = New System.Drawing.Size(262, 21)
+        Me.lblNameMoshtary.TabIndex = 72
+        Me.lblNameMoshtary.Text = "  "
+        Me.lblNameMoshtary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Location = New System.Drawing.Point(431, 31)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(48, 13)
+        Me.Label2.TabIndex = 73
+        Me.Label2.Text = "مشتری:"
+        '
+        'txtCodeMoshtaryF
+        '
+        Me.txtCodeMoshtaryF.BackColor = System.Drawing.SystemColors.InactiveCaption
+        Me.txtCodeMoshtaryF.Location = New System.Drawing.Point(292, 27)
+        Me.txtCodeMoshtaryF.MaxLength = 15
+        Me.txtCodeMoshtaryF.Name = "txtCodeMoshtaryF"
+        Me.txtCodeMoshtaryF.Size = New System.Drawing.Size(133, 21)
+        Me.txtCodeMoshtaryF.TabIndex = 1
+        Me.txtCodeMoshtaryF.Text = " "
+        '
         'txtTozihat
         '
         Me.txtTozihat.Location = New System.Drawing.Point(104, 223)
@@ -477,7 +510,7 @@ Partial Class frmVosolKoli
         Me.btnNewRecord.BackColor = System.Drawing.Color.MediumOrchid
         Me.btnNewRecord.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnNewRecord.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.btnNewRecord.Location = New System.Drawing.Point(258, 18)
+        Me.btnNewRecord.Location = New System.Drawing.Point(326, 18)
         Me.btnNewRecord.Name = "btnNewRecord"
         Me.btnNewRecord.Size = New System.Drawing.Size(166, 42)
         Me.btnNewRecord.TabIndex = 73
@@ -491,7 +524,7 @@ Partial Class frmVosolKoli
         Me.btnCancel.BackColor = System.Drawing.Color.MediumOrchid
         Me.btnCancel.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnCancel.ImeMode = System.Windows.Forms.ImeMode.NoControl
-        Me.btnCancel.Location = New System.Drawing.Point(90, 18)
+        Me.btnCancel.Location = New System.Drawing.Point(19, 18)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(126, 42)
         Me.btnCancel.TabIndex = 74
@@ -647,6 +680,7 @@ Partial Class frmVosolKoli
         'GroupBox6
         '
         Me.GroupBox6.BackColor = System.Drawing.Color.PaleTurquoise
+        Me.GroupBox6.Controls.Add(Me.btnEdit)
         Me.GroupBox6.Controls.Add(Me.btnNewRecord)
         Me.GroupBox6.Controls.Add(Me.btnCancel)
         Me.GroupBox6.Location = New System.Drawing.Point(668, 597)
@@ -694,37 +728,20 @@ Partial Class frmVosolKoli
         Me.btnTasvieh.Text = "تسویه"
         Me.btnTasvieh.UseVisualStyleBackColor = False
         '
-        'lblNameMoshtary
+        'btnEdit
         '
-        Me.lblNameMoshtary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.lblNameMoshtary.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNameMoshtary.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.lblNameMoshtary.Location = New System.Drawing.Point(19, 27)
-        Me.lblNameMoshtary.Name = "lblNameMoshtary"
-        Me.lblNameMoshtary.RightToLeft = System.Windows.Forms.RightToLeft.Yes
-        Me.lblNameMoshtary.Size = New System.Drawing.Size(262, 21)
-        Me.lblNameMoshtary.TabIndex = 72
-        Me.lblNameMoshtary.Text = "  "
-        Me.lblNameMoshtary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(431, 31)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(48, 13)
-        Me.Label2.TabIndex = 73
-        Me.Label2.Text = "مشتری:"
-        '
-        'txtCodeMoshtaryF
-        '
-        Me.txtCodeMoshtaryF.BackColor = System.Drawing.SystemColors.InactiveCaption
-        Me.txtCodeMoshtaryF.Location = New System.Drawing.Point(292, 27)
-        Me.txtCodeMoshtaryF.MaxLength = 15
-        Me.txtCodeMoshtaryF.Name = "txtCodeMoshtaryF"
-        Me.txtCodeMoshtaryF.Size = New System.Drawing.Size(133, 21)
-        Me.txtCodeMoshtaryF.TabIndex = 1
-        Me.txtCodeMoshtaryF.Text = " "
+        Me.btnEdit.AccessibleDescription = ""
+        Me.btnEdit.AccessibleName = ""
+        Me.btnEdit.BackColor = System.Drawing.Color.MediumOrchid
+        Me.btnEdit.Enabled = False
+        Me.btnEdit.Font = New System.Drawing.Font("Tahoma", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnEdit.ImeMode = System.Windows.Forms.ImeMode.NoControl
+        Me.btnEdit.Location = New System.Drawing.Point(154, 18)
+        Me.btnEdit.Name = "btnEdit"
+        Me.btnEdit.Size = New System.Drawing.Size(166, 42)
+        Me.btnEdit.TabIndex = 75
+        Me.btnEdit.Text = "ویرایش"
+        Me.btnEdit.UseVisualStyleBackColor = False
         '
         'frmVosolKoli
         '
@@ -807,4 +824,5 @@ Partial Class frmVosolKoli
     Friend WithEvents lblNameMoshtary As Label
     Friend WithEvents Label2 As Label
     Friend WithEvents txtCodeMoshtaryF As TextBox
+    Friend WithEvents btnEdit As Button
 End Class
