@@ -34,6 +34,7 @@ Public Class frmVosolKoli
     Dim flg As Boolean = False ' flag grid
     Private _loading As Boolean = False
     Private _editMode As Boolean = False
+
     '=-------------------
     Public ccMoshtary As Long = 0
     Public ccFaktorTitr As Long = 0
@@ -321,7 +322,7 @@ Public Class frmVosolKoli
         btnTasvieh.Enabled = False
         txtCodeMoshtaryF.Enabled = True
         objTools.ChangeKbd(UD_Dll.mdlUtility.KBD.Latin)
-
+        btnEdit.Enabled = False
     End Sub
     Private Sub frmVosolKoli_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         txtCodeMoshtaryF.Focus()
@@ -778,6 +779,11 @@ Public Class frmVosolKoli
         btnNewRecord.Enabled = True
         btnTasvieh.Enabled = False
         txtCodeMoshtaryF.Enabled = True
+
+        _editMode = False
+        btnEdit.Text = "ویرایش"
+        btnEdit.Enabled = False
+        cmbsNoeSanad.Enabled = True
         ClearForm()
     End Sub
 
@@ -788,20 +794,40 @@ Public Class frmVosolKoli
         End If
     End Sub
 
+    'Private Sub ContinueDaryafti(ByVal codeAmalyat As Long, ByVal ccMoshtary As Long)
+    '    _codeAmalyat = codeAmalyat
+    '    LoadDaryaftiInfo()
+    '    txtCodeMoshtaryF.Tag = ccMoshtary
+
+    '    _editMode = False
+    '    GroupBox1.Enabled = False
+    '    btnNewRecord.Enabled = False
+    '    btnEdit.Text = "ویرایش"
+    '    btnEdit.Enabled = True
+
+
+    '    LoadMandeh()            ' Label8
+    '    LoadPardakhti()         ' گرید پایین
+    '    LoadFaktorMandehDar()   ' گرید فاکتورهای مانده‌دار
+    'End Sub
+
     Private Sub ContinueDaryafti(ByVal codeAmalyat As Long, ByVal ccMoshtary As Long)
         _codeAmalyat = codeAmalyat
         LoadDaryaftiInfo()
         txtCodeMoshtaryF.Tag = ccMoshtary
 
-        _editMode = False
-        GroupBox1.Enabled = False      ' TODO: اسم GroupBox سمت راست
+        _editMode = True
+        GroupBox1.Enabled = True            ' همه‌ی فیلدها فعال
+        cmbsNoeSanad.Enabled = False        ' نوع دریافتی قفل
+        txtCodeMoshtaryF.Enabled = False    ' مشتری قفل
         btnNewRecord.Enabled = False
-        btnTasvieh.Enabled = True
-        txtCodeMoshtaryF.Enabled = False
+        btnEdit.Text = "ثبت ویرایش"
         btnEdit.Enabled = True
-        LoadMandeh()            ' Label8
-        LoadPardakhti()         ' گرید پایین
-        LoadFaktorMandehDar()   ' گرید فاکتورهای مانده‌دار
+
+        LoadMandeh()
+        LoadPardakhti()
+        LoadFaktorMandehDar()
+        btnTasvieh.Enabled = False          ' تا وقتی در مد ویرایش است
     End Sub
     Private Sub LoadDaryaftiInfo()
         Dim dt As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_Get]",
@@ -949,49 +975,113 @@ Public Class frmVosolKoli
             btnNewRecord.Focus()
         End If
     End Sub
+    Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+        If _codeAmalyat = 0 OrElse Not _editMode Then Return
+        If Not IsValidForm("All") Then Return
 
-    Private Sub btnEdit_Click(ByVal sender As Object, ByVal e As EventArgs) Handles btnEdit.Click
-        If _codeAmalyat = 0 Then Return
-
-        ' ---- مرحله‌ی دوم: ذخیره‌ی ویرایش ----
-        If _editMode Then
-            If Not IsValidForm("All") Then Return
-            SaveEdit()
-            Return
-        End If
-
-        ' ---- مرحله‌ی اول: ورود به مد ویرایش ----
         Try
             Dim dt As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_CheckTakhsis]",
-                                         New SqlParameter("@CodeAmalyat", _codeAmalyat))
+                                     New SqlParameter("@CodeAmalyat", _codeAmalyat))
             Dim tedad As Integer = 0
             If dt.Rows.Count > 0 Then tedad = CInt(dt.Rows(0)("TedadTakhsis"))
 
             If tedad > 0 Then
                 If MsgBox("این دریافتی به فاکتور وصل است. آیا مایل هستید موارد تخصیص داده شده به فاکتور حذف شود؟",
-                          MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then
+                      MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then
+                    ' خیر: ویرایش انجام نمی‌شود، خروج از مد ویرایش و فعال شدن تسویه
+                    ExitEditMode()
                     Return
                 End If
                 ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_DeleteAllTakhsis]",
-                       New SqlParameter("@CodeAmalyat", _codeAmalyat))
+                   New SqlParameter("@CodeAmalyat", _codeAmalyat))
             End If
-
-            _editMode = True
-            GroupBox1.Enabled = True
-            cmbsNoeSanad.Enabled = False
-            txtCodeMoshtaryF.Enabled = False
-            btnEdit.Text = "ثبت ویرایش"
-            btnNewRecord.Enabled = False
-
-            LoadMandeh()
-            LoadPardakhti()
-            LoadFaktorMandehDar()
-            btnTasvieh.Enabled = False
         Catch ex As Exception
             MsgBox("خطا: " & ex.Message, MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
+            Return
         End Try
+
+        If SaveEdit() Then ExitEditMode()
     End Sub
-    Private Sub SaveEdit()
+
+    Private Sub ExitEditMode()
+        _editMode = False
+        GroupBox1.Enabled = False
+        btnNewRecord.Enabled = False
+        btnEdit.Enabled = False
+
+        LoadDaryaftiInfo()          ' برگرداندن مقادیر اصلی روی فرم (در حالت «خیر» تغییرات کاربر لغو شود)
+        txtCodeMoshtaryF.Tag = txtCodeMoshtaryF.Tag
+        LoadMandeh()                ' btnTasvieh را بر اساس مانده فعال می‌کند
+        LoadPardakhti()
+        LoadFaktorMandehDar()
+    End Sub
+    'Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+    '    If _codeAmalyat = 0 OrElse Not _editMode Then Return
+    '    If Not IsValidForm("All") Then Return
+
+    '    Try
+    '        Dim dt As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_CheckTakhsis]",
+    '                                 New SqlParameter("@CodeAmalyat", _codeAmalyat))
+    '        Dim tedad As Integer = 0
+    '        If dt.Rows.Count > 0 Then tedad = CInt(dt.Rows(0)("TedadTakhsis"))
+
+    '        If tedad > 0 Then
+    '            If MsgBox("این دریافتی به فاکتور وصل است. آیا مایل هستید موارد تخصیص داده شده به فاکتور حذف شود؟",
+    '                  MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then
+    '                Return
+    '            End If
+    '            ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_DeleteAllTakhsis]",
+    '               New SqlParameter("@CodeAmalyat", _codeAmalyat))
+    '        End If
+    '    Catch ex As Exception
+    '        MsgBox("خطا: " & ex.Message, MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
+    '        Return
+    '    End Try
+
+    '    SaveEdit()
+    'End Sub
+    'Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+    '    If _codeAmalyat = 0 Then Return
+
+    '    ' ---- مرحله‌ی دوم: ذخیره‌ی ویرایش ----
+    '    If _editMode Then
+    '        If Not IsValidForm("All") Then Return
+    '        SaveEdit()
+    '        Return
+    '    End If
+
+    '    ' ---- مرحله‌ی اول: ورود به مد ویرایش ----
+    '    Try
+    '        Dim dt As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_CheckTakhsis]",
+    '                                 New SqlParameter("@CodeAmalyat", _codeAmalyat))
+    '        Dim tedad As Integer = 0
+    '        If dt.Rows.Count > 0 Then tedad = CInt(dt.Rows(0)("TedadTakhsis"))
+
+    '        If tedad > 0 Then
+    '            If MsgBox("این دریافتی به فاکتور وصل است. آیا مایل هستید موارد تخصیص داده شده به فاکتور حذف شود؟",
+    '                  MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then
+    '                Return
+    '            End If
+    '            ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_DeleteAllTakhsis]",
+    '               New SqlParameter("@CodeAmalyat", _codeAmalyat))
+    '        End If
+
+    '        _editMode = True
+    '        GroupBox1.Enabled = True
+    '        cmbsNoeSanad.Enabled = False
+    '        txtCodeMoshtaryF.Enabled = False
+    '        btnEdit.Text = "ثبت ویرایش"
+    '        btnTasvieh.Enabled = False
+
+    '        LoadMandeh()
+    '        LoadPardakhti()
+    '        LoadFaktorMandehDar()
+    '        btnTasvieh.Enabled = False      ' LoadMandeh ممکنه فعالش کرده باشه
+    '    Catch ex As Exception
+    '        MsgBox("خطا: " & ex.Message, MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
+    '    End Try
+    'End Sub
+    Private Function SaveEdit() As Boolean
         Dim noeCode As Integer = CInt(cmbsNoeSanad.SelectedValue)
         Try
             Using cn As New SqlConnection(ConnectionString)
@@ -1049,20 +1139,12 @@ Public Class frmVosolKoli
             End Using
         Catch ex As Exception
             MsgBox("خطا در ویرایش: " & ex.Message, MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
-            Return
+            Return False
         End Try
 
-        ' بعد از ویرایش: برگشت به حالت نمایش
-        _editMode = False
-        GroupBox1.Enabled = False
-        btnNewRecord.Enabled = False
-        btnNewRecord.Text = "ذخیره"
-        btnEdit.Enabled = True
-
-        LoadMandeh()
-        LoadPardakhti()
-        LoadFaktorMandehDar()
         MsgBox("ویرایش انجام شد.", MsgBoxStyle.Information Or MsgBoxStyle.MsgBoxRtlReading, "پیام")
-    End Sub
+        Return True
+    End Function
+
 
 End Class
