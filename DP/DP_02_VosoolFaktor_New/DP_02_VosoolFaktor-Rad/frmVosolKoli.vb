@@ -85,9 +85,15 @@ Public Class frmVosolKoli
             Return
         End Try
 
-        GroupBox1.Enabled = False
+
+
+        _editMode = True
+        GroupBox1.Enabled = True            ' همه‌ی فیلدها فعال
+        cmbsNoeSanad.Enabled = False        ' نوع دریافتی قفل
+        txtCodeMoshtaryF.Enabled = False    ' مشتری قفل
         btnNewRecord.Enabled = False
-        txtCodeMoshtaryF.Enabled = False
+        btnEdit.Text = " ویرایش"
+        btnEdit.Enabled = True
 
         LoadMandeh()            ' _mandehDaryafti و Label8 و btnTasvieh.Enabled
         LoadPardakhti()         ' گرید پایین (خالی ولی با ستون‌ها)
@@ -165,10 +171,26 @@ Public Class frmVosolKoli
                 Dim pOut As SqlParameter = cmd.Parameters.Add("@CodeAmalyat", SqlDbType.BigInt)
                 pOut.Direction = ParameterDirection.Output
 
+
+                Dim pErr As New SqlParameter("@ErrorMessage", SqlDbType.NVarChar, 4000)
+                pErr.Direction = ParameterDirection.Output
+                cmd.Parameters.Add(pErr)
+
+
                 cn.Open()
                 cmd.ExecuteNonQuery()
 
-                Return CLng(pOut.Value)
+
+                Dim code As Long = 0
+                If Not IsDBNull(pOut.Value) Then code = CLng(pOut.Value)
+
+                If code <= 0 Then
+                    Dim msg As String = If(IsDBNull(pErr.Value), "", CStr(pErr.Value))
+                    Throw New Exception("ثبت دریافتی انجام نشد. " & msg)
+                End If
+
+                Return code
+                'Return CLng(pOut.Value)
             End Using
         End Using
     End Function
@@ -538,8 +560,6 @@ Public Class frmVosolKoli
             GridEXFaktor.DataSource = _dtFaktor
 
 
-            GridEXFaktor.FilterMode = Janus.Windows.GridEX.FilterMode.Automatic
-            GridEXFaktor.RootTable.Columns("FaktorTarikh").FilterRowComparison = Janus.Windows.GridEX.ConditionOperator.Contains
 
         Catch ex As Exception
             MsgBox("خطا در بارگذاری فاکتورهای مانده‌دار: " & ex.Message,
@@ -824,7 +844,7 @@ Public Class frmVosolKoli
         cmbsNoeSanad.Enabled = False        ' نوع دریافتی قفل
         txtCodeMoshtaryF.Enabled = False    ' مشتری قفل
         btnNewRecord.Enabled = False
-        btnEdit.Text = "ثبت ویرایش"
+        btnEdit.Text = " ویرایش"
         btnEdit.Enabled = True
 
         LoadMandeh()
@@ -991,7 +1011,7 @@ Public Class frmVosolKoli
             If tedad > 0 Then
                 If MsgBox("این دریافتی به فاکتور وصل است. آیا مایل هستید موارد تخصیص داده شده به فاکتور حذف شود؟",
                       MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then
-                    ' خیر: ویرایش انجام نمی‌شود، خروج از مد ویرایش و فعال شدن تسویه
+
                     ExitEditMode()
                     Return
                 End If
@@ -1007,10 +1027,16 @@ Public Class frmVosolKoli
     End Sub
 
     Private Sub ExitEditMode()
-        _editMode = False
-        GroupBox1.Enabled = False
+
+        _editMode = True
+        GroupBox1.Enabled = True            ' همه‌ی فیلدها فعال
+        cmbsNoeSanad.Enabled = False        ' نوع دریافتی قفل
+        txtCodeMoshtaryF.Enabled = False    ' مشتری قفل
         btnNewRecord.Enabled = False
-        btnEdit.Enabled = False
+        btnEdit.Text = " ویرایش"
+        btnEdit.Enabled = True
+
+
 
         LoadDaryaftiInfo()          ' برگرداندن مقادیر اصلی روی فرم (در حالت «خیر» تغییرات کاربر لغو شود)
         txtCodeMoshtaryF.Tag = txtCodeMoshtaryF.Tag
