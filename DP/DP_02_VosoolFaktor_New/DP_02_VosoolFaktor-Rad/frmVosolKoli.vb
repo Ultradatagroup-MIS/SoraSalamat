@@ -538,6 +538,9 @@ Public Class frmVosolKoli
             GridEXFaktor.DataSource = _dtFaktor
 
 
+            GridEXFaktor.FilterMode = Janus.Windows.GridEX.FilterMode.Automatic
+            GridEXFaktor.RootTable.Columns("FaktorTarikh").FilterRowComparison = Janus.Windows.GridEX.ConditionOperator.Contains
+
         Catch ex As Exception
             MsgBox("خطا در بارگذاری فاکتورهای مانده‌دار: " & ex.Message,
                MsgBoxStyle.Critical Or MsgBoxStyle.MsgBoxRtlReading, "خطا")
@@ -827,7 +830,7 @@ Public Class frmVosolKoli
         LoadMandeh()
         LoadPardakhti()
         LoadFaktorMandehDar()
-        btnTasvieh.Enabled = False          ' تا وقتی در مد ویرایش است
+        'btnTasvieh.Enabled = False          ' تا وقتی در مد ویرایش است
     End Sub
     Private Sub LoadDaryaftiInfo()
         Dim dt As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_Get]",
