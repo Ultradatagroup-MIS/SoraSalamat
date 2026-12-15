@@ -318,21 +318,35 @@ Public Class frmVosolKoli
                 ErrPro.SetError(Me.txtShomarehSanad, "")
             End If
 
-            If objTools.ConvertNulls(objTools.DCount("ShomarehSanad", "tblDP_Amalyat", " ShomarehSanad= '" & txtShomarehSanad.Text & "' "), 0) >= 1 Then
-                If MsgBox("شماره چک تکراری وارد شده است، رکورد ذخیره شود ؟", MsgBoxStyle.YesNo + MsgBoxStyle.Question + MsgBoxStyle.MsgBoxRtlReading + MsgBoxStyle.MsgBoxRight + MsgBoxStyle.DefaultButton2, "تایید") = MsgBoxResult.No Then
-                    txtShomarehSanad.Focus()
-                    ErrPro.SetError(Me.txtShomarehSanad, "شماره چک تکراری وارد شده است، رکورد ذخیره شود ؟")
-                    Exit Function
+
+            If _editMode = False Then
+                If objTools.ConvertNulls(objTools.DCount("ShomarehSanad", "tblDP_Amalyat", " ShomarehSanad= '" & txtShomarehSanad.Text & "' "), 0) >= 1 Then
+                    If MsgBox("شماره چک تکراری وارد شده است، رکورد ذخیره شود ؟", MsgBoxStyle.YesNo + MsgBoxStyle.Question + MsgBoxStyle.MsgBoxRtlReading + MsgBoxStyle.MsgBoxRight + MsgBoxStyle.DefaultButton2, "تایید") = MsgBoxResult.No Then
+                        txtShomarehSanad.Focus()
+                        ErrPro.SetError(Me.txtShomarehSanad, "شماره چک تکراری وارد شده است، رکورد ذخیره شود ؟")
+                        Exit Function
+                    End If
+                Else
+                    ErrPro.SetError(Me.txtShomarehSanad, "")
                 End If
-            Else
-                ErrPro.SetError(Me.txtShomarehSanad, "")
+            End If
+            If _editMode = True Then
+                If objTools.ConvertNulls(objTools.DCount("ShomarehSanad", "tblDP_Amalyat", " CodeAmalyat not in ( " & _codeAmalyat & ") and  ShomarehSanad= '" & txtShomarehSanad.Text & "' "), 0) >= 1 Then
+                    If MsgBox("شماره چک تکراری وارد شده است، رکورد ذخیره شود ؟", MsgBoxStyle.YesNo + MsgBoxStyle.Question + MsgBoxStyle.MsgBoxRtlReading + MsgBoxStyle.MsgBoxRight + MsgBoxStyle.DefaultButton2, "تایید") = MsgBoxResult.No Then
+                        txtShomarehSanad.Focus()
+                        ErrPro.SetError(Me.txtShomarehSanad, "شماره چک تکراری وارد شده است، رکورد ذخیره شود ؟")
+                        Exit Function
+                    End If
+                Else
+                    ErrPro.SetError(Me.txtShomarehSanad, "")
+                End If
             End If
 
 
 
         End If
 
-        Return True
+            Return True
     End Function
 
     Private Sub frmVosolKoli_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -345,6 +359,7 @@ Public Class frmVosolKoli
         txtCodeMoshtaryF.Enabled = True
         objTools.ChangeKbd(UD_Dll.mdlUtility.KBD.Latin)
         btnEdit.Enabled = False
+        _editMode = False
     End Sub
     Private Sub frmVosolKoli_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         txtCodeMoshtaryF.Focus()
