@@ -151,6 +151,8 @@ Public Class frmVosolKoli
                     cmd.Parameters.AddWithValue("@SeriAdadi", IIf(Len(mskSeriAdadi.Text) = 0, 0, mskSeriAdadi.Text))
                     cmd.Parameters.AddWithValue("@ShomarehSayadi", IIf(Len(txtSayadi.Text) = 0, 0, txtSayadi.Text))
                     cmd.Parameters.AddWithValue("@IsElectronic", IIf(chkElectronic.Checked, 1, 0))
+
+
                 Else
                     cmd.Parameters.AddWithValue("@ShomarehSanad", "")
                     cmd.Parameters.AddWithValue("@NameTarafSanad", "")
@@ -161,7 +163,10 @@ Public Class frmVosolKoli
                     cmd.Parameters.AddWithValue("@SeriAdadi", "")
                     cmd.Parameters.AddWithValue("@ShomarehSayadi", "")
                     cmd.Parameters.AddWithValue("@IsElectronic", 0)
+
                 End If
+
+                cmd.Parameters.AddWithValue("@IsKartKhan", IIf(chkKartKhan.Checked, 1, 0))
 
                 cmd.Parameters.AddWithValue("@TarikhVazeiat", TarikhEmrooz)
                 cmd.Parameters.AddWithValue("@Sharh", txtTozihat.Text)                 ' TODO: اسم کنترل شرح
@@ -479,6 +484,9 @@ Public Class frmVosolKoli
         Dim showBank As Boolean = (noeCode = 65)
         Dim showCheck As Boolean = (noeCode = 64)
 
+
+        chkKartKhan.Visible = showBank          ' showBank = (noeCode = 65)
+        If Not showBank Then chkKartKhan.Checked = False
         cmbShomarehHesab_S.Visible = showSandogh
         Label3.Visible = showSandogh
         Label1.Visible = showBank
@@ -532,7 +540,8 @@ Public Class frmVosolKoli
         mskTarikhDP.Text = ""
         mskTarikhSanad.Text = ""
         txtMablagh.Text = ""
-
+        chkKartKhan.Checked = False
+        mskTarikhDP.Text = TarikhEmrooz
         ' ---------- فیلدهای چک ----------
         ClearCheckFields()
         GroupBox3.Visible = False
@@ -876,9 +885,9 @@ Public Class frmVosolKoli
         _loading = True
 
         ' مشتری
-        txtCodeMoshtaryF.Text = r("ccMoshtary").ToString()
+        txtCodeMoshtaryF.Tag = r("ccMoshtary").ToString()
         lblNameMoshtary.Text = r("NameMoshtary").ToString()
-
+        txtCodeMoshtaryF.Text = r("CodeMoshtary").ToString()
         ' نوع دریافتی
         cmbsNoeSanad.SelectedValue = CInt(r("sNoeSanad"))
 
@@ -914,6 +923,7 @@ Public Class frmVosolKoli
         If Not IsDBNull(r("SeriAdadi")) Then mskSeriAdadi.Text = r("SeriAdadi").ToString()
         If Not IsDBNull(r("ShomarehSayadi")) Then txtSayadi.Text = r("ShomarehSayadi").ToString()
         If Not IsDBNull(r("IsElectronic")) Then chkElectronic.Checked = CBool(r("IsElectronic"))
+        If Not IsDBNull(r("IsKartKhan")) Then chkKartKhan.Checked = CBool(r("IsKartKhan"))
         _loading = False
         SetVisibilityByNoeSanad()
     End Sub
@@ -942,8 +952,8 @@ Public Class frmVosolKoli
 
         End If
 
-        If txtSearchBank.Text = "" Then
-            cmbBankSanad.SelectedIndex = -1
+        If txtSearchFard.Text = "" Then
+            cmbFard.SelectedIndex = -1
         End If
     End Sub
 
@@ -1054,7 +1064,7 @@ Public Class frmVosolKoli
 
 
         LoadDaryaftiInfo()          ' برگرداندن مقادیر اصلی روی فرم (در حالت «خیر» تغییرات کاربر لغو شود)
-        txtCodeMoshtaryF.Tag = txtCodeMoshtaryF.Tag
+        'txtCodeMoshtaryF.Tag = txtCodeMoshtaryF.Tag
         LoadMandeh()                ' btnTasvieh را بر اساس مانده فعال می‌کند
         LoadPardakhti()
         LoadFaktorMandehDar()
@@ -1176,7 +1186,7 @@ Public Class frmVosolKoli
                     cmd.Parameters.AddWithValue("@SeriAdadi", seri)
                     cmd.Parameters.AddWithValue("@ShomarehSayadi", sayadi)
                     cmd.Parameters.AddWithValue("@IsElectronic", isElec)
-
+                    cmd.Parameters.AddWithValue("@IsKartKhan", IIf(chkKartKhan.Checked, 1, 0))
                     cn.Open()
                     cmd.ExecuteNonQuery()
                 End Using
@@ -1190,5 +1200,31 @@ Public Class frmVosolKoli
         Return True
     End Function
 
+    Private Sub txtSearchBank_TextChanged(sender As Object, e As EventArgs) Handles txtSearchBank.TextChanged
+        If dsForm.Tables.Contains("ComboBank") Then
 
+            If cmbBankSanad.DataSource Is dsForm.Tables("ComboBank").DefaultView Then
+
+                Dim txt As String = txtSearchBank.Text.Trim() _
+                    .Replace(ChrW(&H64A), ChrW(&H6CC)) _
+                    .Replace(ChrW(&H649), ChrW(&H6CC)) _
+                    .Replace(ChrW(&H643), ChrW(&H6A9)) _
+                    .Replace("'", "''")
+
+                dsForm.Tables("ComboBank").DefaultView.Sort = "Code"
+                If txt = "" Then
+                    dsForm.Tables("ComboBank").DefaultView.RowFilter = ""
+                Else
+                    dsForm.Tables("ComboBank").DefaultView.RowFilter = "Sharh Like '%" & txt & "%'"
+                End If
+
+
+            End If
+
+        End If
+
+        If txtSearchBank.Text = "" Then
+            cmbBankSanad.SelectedIndex = -1
+        End If
+    End Sub
 End Class
