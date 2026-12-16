@@ -1029,18 +1029,18 @@ Public Class frmVosolKoli
 
         Try
 
-            ' ' ---- چک سند حسابداری ----
-            ' Dim dtSanad As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_CheckSanad]",
-            '                       New SqlParameter("@CodeAmalyat", _codeAmalyat))
-            ' If dtSanad.Rows.Count > 0 AndAlso CInt(dtSanad.Rows(0)("HasSanad")) = 1 Then
-            '     If MsgBox("این دریافتی سند حسابداری دارد. آیا مایل هستید سند حذف شود؟",
-            '   MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then
-            '         ExitEditMode()
-            '         Return
-            '     End If
-            '     ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_DeleteSanad]",
-            'New SqlParameter("@CodeAmalyat", _codeAmalyat))
-            ' End If
+            ' ---- چک سند حسابداری ----
+            Dim dtSanad As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_CheckSanad]",
+                                  New SqlParameter("@CodeAmalyat", _codeAmalyat))
+            If dtSanad.Rows.Count > 0 AndAlso CInt(dtSanad.Rows(0)("HasSanad")) = 1 Then
+                If MsgBox("این دریافتی سند حسابداری دارد. آیا مایل هستید سند حذف شود؟",
+              MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then
+                    ExitEditMode()
+                    Return
+                End If
+                ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_DeleteSanad]",
+           New SqlParameter("@CodeAmalyat", _codeAmalyat))
+            End If
 
 
 
