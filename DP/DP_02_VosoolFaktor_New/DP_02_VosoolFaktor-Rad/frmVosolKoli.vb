@@ -619,21 +619,21 @@ Public Class frmVosolKoli
         col.Caption = "شماره فاکتور"
         col.DataMember = "FaktorShomareh"
         col.Width = 120
-        col.EditType = EditType.NoEdit
+        'col.EditType = EditType.NoEdit
 
         ' ---- تاریخ فاکتور ----
         col = GridEXFaktor.RootTable.Columns.Add("FaktorTarikh", ColumnType.Text)
         col.Caption = "تاریخ فاکتور"
         col.DataMember = "FaktorTarikh"
         col.Width = 120
-        col.EditType = EditType.NoEdit
+        'col.EditType = EditType.NoEdit
 
         ' ---- مبلغ کل ----
         col = GridEXFaktor.RootTable.Columns.Add("JamKol", ColumnType.Text)
         col.Caption = "مبلغ کل"
         col.DataMember = "JamKol"
         col.Width = 150
-        col.EditType = EditType.NoEdit
+        'col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
         col.TextAlignment = TextAlignment.Center
 
@@ -643,7 +643,7 @@ Public Class frmVosolKoli
         col.Caption = "مانده فاکتور"
         col.DataMember = "MandehFaktor"
         col.Width = 150
-        col.EditType = EditType.NoEdit
+        'col.EditType = EditType.NoEdit
         col.FormatString = "#,##0"
         col.TextAlignment = TextAlignment.Center
     End Sub
@@ -755,14 +755,14 @@ Public Class frmVosolKoli
         col.Caption = "شماره فاکتور"
         col.DataMember = "FaktorShomareh"
         col.Width = 100
-        col.EditType = EditType.NoEdit
+        'col.EditType = EditType.NoEdit
 
         ' ---- تاریخ فاکتور ----
         col = GridEXPardakhti.RootTable.Columns.Add("FaktorTarikh", ColumnType.Text)
         col.Caption = "تاریخ فاکتور"
         col.DataMember = "FaktorTarikh"
         col.Width = 90
-        col.EditType = EditType.NoEdit
+        'col.EditType = EditType.NoEdit
 
         ' ---- مبلغ کل فاکتور ----
         col = GridEXPardakhti.RootTable.Columns.Add("JamKol", ColumnType.Text)
@@ -787,7 +787,7 @@ Public Class frmVosolKoli
         col.Caption = "نوع دریافتی"
         col.DataMember = "NoeDaryafti"
         col.Width = 200
-        col.EditType = EditType.NoEdit
+        'col.EditType = EditType.NoEdit
 
         col = GridEXPardakhti.RootTable.Columns.Add("ccAmalyatFaktor", ColumnType.Text)
         col.DataMember = "ccAmalyatFaktor"
@@ -1032,7 +1032,7 @@ Public Class frmVosolKoli
             ' ---- چک سند حسابداری ----
             Dim dtSanad As DataTable = ExecSP("[Treasury].[spVosolFaktor_DaryaftKoli_CheckSanad]",
                                   New SqlParameter("@CodeAmalyat", _codeAmalyat))
-            If dtSanad.Rows.Count > 0 AndAlso CInt(dtSanad.Rows(0)("HasSanad")) = 1 Then
+            If dtSanad.Rows.Count > 0 Then
                 If MsgBox("این دریافتی سند حسابداری دارد. آیا مایل هستید سند حذف شود؟",
               MsgBoxStyle.YesNo Or MsgBoxStyle.Question Or MsgBoxStyle.MsgBoxRtlReading, "تایید") = MsgBoxResult.No Then
                     ExitEditMode()
